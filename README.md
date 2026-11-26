@@ -19,6 +19,12 @@ page and document I make.
   it too. It puts a Light or Dark button on the page, and a choice that
   differs from the system's theme holds on every page and tab of the site.
   A printed document needs none.
+- `analytics.js` is the visit counter: every page loads it in `<head>`
+  after `brand.js`, by the same relative path, and
+  `~/src/oceanhue/analytics.js` is a symlink to it too. It sends each page
+  view to Google Analytics, which sets cookies, only on
+  `iguigova.github.io`, so a page served locally counts nothing. Boca's
+  extension carries no copy of it.
 - `style.html` shows `brand.css` with itself: every colour in both themes and
   its contrast, read from the stylesheet as the page opens, then the fonts,
   the type, and the hub, stitchback, fieldmap, newton3, dotclaude and boca
