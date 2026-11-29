@@ -3,8 +3,8 @@
 The GitHub site at https://iguigova.github.io, and the base style of every
 page and document I make.
 
-- `index.html` is the home page and the one list of the showcases,
-  libraries and links. The profile README and the profile facts link to it
+- `index.html` is the home page and the one list of the showcases, the
+  code without a page of its own, and the links. The profile README and the profile facts link to it
   and list nothing themselves, so a project joins by one edit here.
 - `brand.css` is the base style of every page and document: the colour
   tokens, both themes and the base layout. A project loads it by a relative
