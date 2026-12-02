@@ -1,33 +1,36 @@
 # iguigova.github.io
 
-The GitHub site at https://iguigova.github.io, and the base style of every
-page and document I make.
+My site, at [iguigova.github.io](https://iguigova.github.io): the projects
+I've built and keep up, each with a page or a repo you can try, and the
+look every one of those pages shares.
 
 - `index.html` is the home page and the one list of the showcases, the
-  code without a page of its own, and the links. The profile README and the profile facts link to it
-  and list nothing themselves, so a project joins by one edit here.
+  code without a page of its own, and the links. The profile README and
+  the profile facts link to it and list nothing themselves, so a project
+  joins by one edit here.
 - `brand.css` is the base style of every page and document: the colour
-  tokens, both themes and the base layout. A project loads it by a relative
-  path to the site root, and its own rules override what they need.
-  `~/src/oceanhue` mirrors the site, one repo per path, and
-  `~/src/oceanhue/brand.css` is a symlink to this file, so the same path
-  works on the live site and offline. A change to the style is one commit
-  here, checked first by `~/.claude/scripts/brand_check.py --diff HEAD`,
-  which shows what it does to every page and document.
-- `brand.js` is the theme switch beside it: every page loads it in `<head>`
-  by the same relative path, and `~/src/oceanhue/brand.js` is a symlink to
-  it too. It puts a Light or Dark button on the page, and a choice that
-  differs from the system's theme holds on every page and tab of the site.
-  A printed document needs none.
-- `analytics.js` is the visit counter: every page loads it in `<head>`
-  after `brand.js`, by the same relative path, and
-  `~/src/oceanhue/analytics.js` is a symlink to it too. It sends each page
-  view to Google Analytics, which sets cookies, only on
-  `iguigova.github.io`, so a page served locally counts nothing. Boca's
-  extension carries no copy of it.
-- `style.html` shows `brand.css` with itself: every colour in both themes and
-  its contrast, read from the stylesheet as the page opens, then the fonts,
-  the type, and the hub, stitchback, fieldmap, newton3, dotclaude and boca
-  as live frames that take the theme the switch chooses. The home page's
-  footer links to it. A project colour that differs by theme is `light-dark(light, dark)`,
-  so it follows the theme `brand.css` sets.
+  tokens, both themes and the base layout. A project loads it by a
+  relative path to the site root, and its own rules override what they
+  need. A project colour that differs by theme is
+  `light-dark(light, dark)`, so it follows the theme `brand.css` sets.
+- `brand.js` is the theme switch beside it, loaded by every page in
+  `<head>` by the same relative path. It puts a Light or Dark button on the
+  page, and a choice that differs from the system's theme holds on every
+  page and tab of the site. A printed document needs none.
+- `analytics.js` is the visit counter, loaded by every page in `<head>`
+  after `brand.js`. It sends each page view to Google Analytics, which sets
+  cookies, only on `iguigova.github.io`, so a page served locally counts
+  nothing. Boca's extension carries no copy of it.
+- [`style.html`](https://iguigova.github.io/style.html) shows `brand.css`
+  with itself: every colour in both themes and its contrast, read from the
+  stylesheet as the page opens, then the fonts, the type, and the hub,
+  stitchback, fieldmap, newton3, dotclaude and boca as live frames that
+  take the theme the switch chooses. The home page's footer links to it.
+
+## Maintaining
+
+`~/src/oceanhue` mirrors the site, one repo per path, and its `brand.css`,
+`brand.js` and `analytics.js` are symlinks to the files here, so the same
+relative path works on the live site and offline. A change to the style is
+one commit here, checked first by `~/.claude/scripts/brand_check.py --diff
+HEAD`, which shows what it does to every page and document.
