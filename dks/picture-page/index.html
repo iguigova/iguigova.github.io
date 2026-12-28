@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The picture page, explained in pictures</title>
+<meta name="description" content="How an illustrated reference page works, shown on one: a real object, cut out on white, with short text in four layers around it.">
+<link rel="stylesheet" href="../../brand.css">
+<script src="../../brand.js"></script>
+<script src="../../analytics.js"></script>
+<style>
+/* The sheet is white paper in both themes, laid out as one landscape spread
+   when it is wide or printed, and as a numbered list under a pinned picture when it
+   is narrow. Everything on the wide stage is placed in % of it, and type
+   scales with the sheet, so a leader line meets its label at every size. */
+@page { size: A4 landscape; margin: 8mm; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+.desk { max-width: 1400px; margin: 0 auto; padding: 48px 16px 24px; container-type: inline-size; }
+.sheet { --ink: #222; --soft: #555; --line: #767676; --accent: #b3261e;
+  color-scheme: light; background: #fff; color: var(--ink); padding: 20px;
+  font: 16px/1.45 "Palatino Linotype", Palatino, "Book Antiqua", P052, Georgia, serif; }
+.sheet a { color: var(--ink); text-decoration: underline; }
+.sheet h1 { font-family: inherit; font-size: 40px; line-height: 1.02; font-weight: 700; color: var(--accent); margin: 0; text-wrap: balance; }
+.sheet header { display: block; border: 0; margin: 0; padding: 0; }
+.sheet h2 { font: inherit; font-weight: 700; color: inherit; margin: 0; padding: 0; border: 0; }
+.sheet p { margin: 0; max-width: none; }
+.standfirst { font-size: 1.15em; padding-top: .5em; }
+.sheet figure { margin: 0; min-width: 0; }
+.sheet img { display: block; width: 100%; height: auto; }
+.cut { filter: drop-shadow(.35em .5em .4em rgb(0 0 0 / .38)); }
+.support { display: grid; gap: 24px; padding-top: 24px; }
+.support figcaption { padding-top: .5em; font-size: .92em; }
+
+.stage { --ratio: 1.2; position: relative; padding-top: 20px; }
+.object { position: relative; }
+.leaders { display: none; }
+.labels { list-style: none; margin: 0; padding: 16px 0 0; display: grid; gap: 12px; }
+.labels li { margin: 0; display: grid; grid-template-columns: 32px 1fr; }
+.labels b, .labels i { grid-column: 2; }
+.labels li::before { grid-row: 1 / 3; }
+.labels i { color: var(--soft); }
+.pin, .labels li::before { width: 24px; height: 24px; border-radius: 50%; background: var(--accent); color: #fff;
+  font: 700 14px/24px Arial, "Liberation Sans", sans-serif; text-align: center; }
+.labels { counter-reset: label; }
+.labels li { counter-increment: label; }
+.labels li::before { content: counter(label); }
+.pin { position: absolute; transform: translate(-50%, -50%); }
+
+.credits { color: var(--soft); font-size: 13px; padding-top: 20px; }
+.print { font: 16px/1 Arial, "Liberation Sans", sans-serif; min-height: 44px; padding: 0 18px; margin-top: 16px;
+  color: #fff; background: #575352; border: 0; border-radius: 4px; cursor: pointer; }
+.print:hover { background: #3d3a39; }
+.print:focus-visible { outline: 3px solid #cc6633; outline-offset: 2px; }
+
+@container (min-width: 960px) {
+  .sheet { font-size: 1.3cqi; padding: 2cqi; display: grid; grid-template-columns: 24cqi minmax(0, 1fr); gap: 0 2cqi; }
+  .sheet h1 { font-size: 4.1cqi; }
+  .stage { grid-column: 2; grid-row: 1 / 3; padding: 0; aspect-ratio: var(--ratio); }
+  .object { position: absolute; left: var(--x); top: var(--y); width: var(--w); }
+  .support { align-content: end; gap: 1.6cqi; padding: 0; }
+  .leaders { display: block; position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .leaders line { stroke: var(--line); stroke-width: 1; vector-effect: non-scaling-stroke; }
+  .labels { display: block; padding: 0; }
+  .labels li { display: block; position: absolute; left: var(--x); top: var(--y); width: var(--w, 18%); line-height: 1.3; }
+  .labels .before { text-align: right; }
+  .labels li::before, .pin { display: none; }
+  .labels b, .labels i { display: block; }
+  .credits { grid-column: 1 / -1; font-size: max(1cqi, 11px); padding-top: 1.2cqi; }
+}
+@media print {
+  .desk { max-width: none; padding: 0; }
+  .print, .theme-switch, .site { display: none !important; }
+  .sheet { padding: 0 !important; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
+
+.mini { position: relative; aspect-ratio: 33 / 40; background: #fff; border: 1px solid #ddd; overflow: hidden; container-type: inline-size; }
+.mini > * { position: absolute; line-height: 1.2; }
+.mini .mini-title { left: 4%; top: 2.5%; font-size: 7.4cqi; font-weight: 700; color: #1f4e79; }
+.mini .mini-intro { left: 4%; top: 11%; width: 88%; font-size: 3.5cqi; }
+.mini img { left: 30%; top: 20%; width: 54%; }
+.mini .mini-label { left: 4%; width: 48%; font-size: 3.5cqi; font-weight: 700; }
+.mini-label::after { content: ""; position: absolute; left: 32%; right: 0; top: 50%; border-top: 1px solid #fff; box-shadow: 0 -1px #333; }
+.mini .mini-caption { left: 4%; top: 88%; width: 92%; font-size: 3.2cqi; }
+</style>
+</head>
+<body>
+<main class="desk">
+  <article class="sheet">
+    <header>
+      <h1>The picture page</h1>
+      <p class="standfirst">Some reference books put a real object in the middle of a white page and let it do the explaining. The words are short, and each sits beside the thing it describes, so a reader can start anywhere.</p>
+    </header>
+
+    <figure class="stage" aria-label="A picture page about a camera, with its own parts labelled">
+      <!-- --x --y --w: the object's corner and width, in % of the stage -->
+      <div class="object" style="--x:21%; --y:2%; --w:58%">
+        <div class="mini cut">
+          <p class="mini-title">The twin-lens camera</p>
+          <p class="mini-intro">One lens is for looking and the other takes the picture.</p>
+          <img class="cut" src="rolleiflex.webp" alt="A Rolleiflex twin-lens camera, seen from the front">
+          <span class="mini-label" style="top:39.5%">Viewing<br>lens</span>
+          <span class="mini-label" style="top:59.5%">Taking<br>lens</span>
+          <p class="mini-caption"><b>Two lenses, one view</b> The upper lens shows the photographer nearly what the lower one will record.</p>
+        </div>
+      </div>
+      <!-- --x --y: the label's corner. data-at: the point it names. Both in % of the stage. -->
+      <ol class="labels">
+        <li style="--x:0%; --y:4%" data-at="21.3 6.6"><b>Headline</b> <i>names the one idea the page is about</i></li>
+        <li style="--x:0%; --y:38%" data-at="21.3 37.4"><b>Label</b> <i>a word or two, read first, naming a part</i></li>
+        <li style="--x:0%; --y:74%" data-at="21.3 78.0"><b>Caption</b> <i>makes sense to someone who reads nothing else</i></li>
+        <li style="--x:82%; --y:4%" data-at="73.2 12.6"><b>Introduction</b> <i>says in a sentence or two why the subject matters</i></li>
+        <li style="--x:82%; --y:30%" data-at="61.6 29.9"><b>The object</b> <i>chosen before a word is written, and the largest thing here</i></li>
+        <li style="--x:82%; --y:54%" data-at="67.4 61.1"><b>Drop shadow</b> <i>makes a flat cut-out look solid enough to pick up</i></li>
+        <li style="--x:82%; --y:75%" data-at="74.9 69.5"><b>White ground</b> <i>keeps the attention on the object</i></li>
+      </ol>
+    </figure>
+
+    <div class="support">
+      <figure><img src="canon-parts.webp" alt="A digital camera taken apart, with every piece laid out in rows"><figcaption><h2>Taken apart</h2><p>When the inside is the interesting part, the object is dismantled and every piece is laid out in order.</p></figcaption></figure>
+      <div><h2>Children look at the picture first</h2>
+        <p>A child goes from the picture to the <b>labels</b>, then the <i>annotations</i> and the captions, and reads the introduction last, <a href="https://www.sla.org.uk/Public/Quarterly-News/Information_Books_DK.aspx">a publisher at DK says</a>. Each has to make sense without the others.</p></div>
+    </div>
+
+    <p class="credits">Photos: <a href="https://commons.wikimedia.org/wiki/File:Rolleiflex_Baby_de_face.jpg">Rolleiflex Baby de face</a> by Eusebius, <a href="https://creativecommons.org/licenses/by/3.0">CC BY 3.0</a>, background removed. <a href="https://commons.wikimedia.org/wiki/File:Canon_PowerShot_A520_Disassembled.jpg">Canon PowerShot A520 Disassembled</a> by Kelly Hofer, <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a>, brightened and cropped. The method is the one Dorling Kindersley’s illustrated books are known for; this page is not made by or connected with DK.</p>
+  </article>
+  <button class="print" type="button">Print or save as PDF</button>
+</main>
+<footer class="site desk"><div class="line"><a href="../">All picture pages</a> · <a href="../../">Ilka Guigova</a></div><div class="band" aria-hidden="true"></div></footer>
+<script>
+{
+  /* Draws each label's leader on the wide sheet, and its pin on the narrow one,
+     from the one point the label states. */
+  const LABEL_WIDTH = 18;
+  const LABEL_MIDLINE = 1.3;
+  const LEADER_GAP = 0.8;
+  const SVG = 'http://www.w3.org/2000/svg';
+  const stage = document.querySelector('.stage');
+  const object = stage.querySelector('.object');
+  const labels = [...stage.querySelectorAll('.labels li')];
+  const stated = (el, name) => parseFloat(el.style.getPropertyValue(name));
+  const target = (label) => label.dataset.at.split(' ').map(Number);
+
+  const addLeader = (svg, label) => {
+    const [x, y] = target(label);
+    const from = stated(label, '--x');
+    const width = stated(label, '--w') || LABEL_WIDTH;
+    const before = from < x;
+    const line = document.createElementNS(SVG, 'line');
+    const ends = {
+      x1: before ? from + width + LEADER_GAP : from - LEADER_GAP,
+      y1: stated(label, '--y') + LABEL_MIDLINE,
+      x2: x,
+      y2: y,
+    };
+    label.classList.toggle('before', before);
+    Object.entries(ends).forEach(([end, at]) => line.setAttribute(end, `${at}%`));
+    svg.append(line);
+  };
+
+  const addPin = (label, i) => {
+    const [x, y] = target(label);
+    const ratio = parseFloat(getComputedStyle(stage).getPropertyValue('--ratio'));
+    const width = stated(object, '--w');
+    const height = width * (object.offsetHeight / object.offsetWidth) * ratio;
+    const pin = document.createElement('span');
+    pin.className = 'pin';
+    pin.setAttribute('aria-hidden', 'true');
+    pin.textContent = i + 1;
+    pin.style.left = `${((x - stated(object, '--x')) / width) * 100}%`;
+    pin.style.top = `${((y - stated(object, '--y')) / height) * 100}%`;
+    object.append(pin);
+  };
+
+  const svg = document.createElementNS(SVG, 'svg');
+  svg.setAttribute('class', 'leaders');
+  svg.setAttribute('aria-hidden', 'true');
+  object.after(svg);
+  labels.forEach((label) => addLeader(svg, label));
+  addEventListener('load', () => labels.forEach(addPin));
+  document.querySelector('.print').addEventListener('click', () => print());
+}
+</script>
+</body>
+</html>
