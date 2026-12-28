@@ -1,11 +1,11 @@
-/* The picture pages' own rules, over brand.css: a stage holding one object with
+/* The picture pages' own rules, over brand.css: a spread, with the title and
+   the captions down the left and a stage on the right holding one object with
    labels around it. The stage is white in both themes, because the object is
    cut out for white, so it takes brand.css's light colours. On a wide window
-   the labels stand beside the object, each joined to its part by a line; on a
-   narrow one they are a numbered list under it. Everything on the wide stage
-   is placed in % of it and its type scales with it, so a line meets its label
-   at every size. It prints on A4, with the captions beside
-   the stage, in the light theme. */
+   and on paper each label is joined to its part by a line; on a narrow window
+   everything is one column and the labels are a numbered list under the
+   object. Everything on the wide stage is placed in % of it and its type scales
+   with it, so a line meets its label at every size. */
 @page { size: A4 landscape; margin: 8mm; }
 
 .stage { --ratio: 1.2; color-scheme: light; color: var(--ink); background: var(--bg);
@@ -33,8 +33,18 @@
   border: 1px solid light-dark(#767676, #8a8a8a); border-radius: 3px; cursor: pointer; }
 .print:hover { border-color: var(--link); }
 
-@media print, (min-width: 900px) {
-  .stage { aspect-ratio: var(--ratio); }
+@media print, (min-width: 960px) {
+  .spread { max-width: 1400px; padding-top: 56px; display: grid; gap: 0 36px;
+    grid-template-columns: 24% minmax(0, 1fr); grid-template-rows: auto 1fr; }
+  .spread main { display: contents; }
+  .spread header { align-self: start; }
+  .stage { grid-column: 2; grid-row: 1 / 3; align-self: start; aspect-ratio: var(--ratio); margin-bottom: 28px; }
+  .support { grid-column: 1; align-self: end; }
+  .support section { display: block; margin-bottom: 24px; }
+  .support section > h2 { margin-bottom: 8px; }
+  .credits, .spread > footer { grid-column: 1 / -1; }
+  .print { justify-self: start; }
+
   .object { position: absolute; left: var(--x); top: var(--y); width: var(--w); }
   .leaders { display: block; position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
   .labels { display: block; padding: 0; }
@@ -49,16 +59,8 @@
 @media print {
   :root, :root[data-theme] { color-scheme: light; }
   body { font-size: 12px; line-height: 1.45; }
-  .wrap { max-width: none; padding: 0; }
-  .print, footer { display: none; }
-  header { padding-bottom: 8px; margin-bottom: 16px; }
-  h1 { font-size: 32px; }
-  .tag { max-width: none; }
-  main { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 24px; }
-  .stage { grid-column: 2; grid-row: 1; width: min(145mm * var(--ratio), 185mm); margin: 0; box-shadow: none;
-    print-color-adjust: exact; -webkit-print-color-adjust: exact; }
-  .support { grid-column: 1; grid-row: 1; }
-  .support section { display: block; margin-bottom: 14px; }
-  .support section > h2 { margin-bottom: 6px; }
-  .credits { grid-column: 1 / -1; font-size: 10px; margin: 0; }
+  .spread { max-width: none; padding: 0; }
+  .print, .spread > footer { display: none; }
+  .stage { box-shadow: none; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .credits { font-size: 10px; margin: 0; }
 }

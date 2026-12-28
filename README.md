@@ -23,10 +23,10 @@ look every one of those pages shares.
   nothing. Boca's extension carries no copy of it.
 - [`dks/`](https://iguigova.github.io/dks/) holds the picture pages: one
   folder a page, each explaining one thing around a photograph, with a
-  button that prints it or saves it as a PDF. They take `brand.css` as every page does; `dks/picture.css`
-  adds the labelled picture and the print layout, and `dks/picture.js` draws
-  the lines from the labels. `dks/index.html` lists them, and the `dk` skill
-  in `~/.claude` makes them.
+  button that prints it or saves it as a PDF. They take `brand.css` as every
+  page does; `dks/picture.css` adds the spread, the labelled picture and the
+  print layout, and `dks/picture.js` draws the lines from the labels.
+  `dks/index.html` lists them, and the `dk` skill in `~/.claude` makes them.
 - `dotclaude-card.png` is what a shared link to dotclaude's page or its map
   shows. It is here because dotclaude's export refuses binary files.
 - [`style.html`](https://iguigova.github.io/style.html) shows `brand.css`
