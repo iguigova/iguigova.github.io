@@ -29,10 +29,6 @@
 .support img { background: #fff; margin-bottom: 10px; }
 .credits { color: var(--muted); font-size: 13px; max-width: none; }
 
-.print { font: inherit; color: var(--link); background: var(--bg); min-height: 44px; padding: 0 12px;
-  border: 1px solid light-dark(#767676, #8a8a8a); border-radius: 3px; cursor: pointer; }
-.print:hover { border-color: var(--link); }
-
 @media print, (min-width: 960px) {
   .spread { max-width: 1400px; padding-top: 56px; display: grid; gap: 0 36px;
     grid-template-columns: 24% minmax(0, 1fr); grid-template-rows: auto 1fr; }
