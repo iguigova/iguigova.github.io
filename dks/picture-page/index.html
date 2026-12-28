@@ -15,10 +15,10 @@
 .mini > * { position: absolute; margin: 0; max-width: none; line-height: 1.2; }
 .mini .mini-title { left: 4%; top: 2.5%; font-size: 7.4cqi; font-weight: 400; font-family: var(--head); color: var(--title); }
 .mini .mini-intro { left: 4%; top: 11%; width: 88%; font-size: 3.5cqi; }
-.mini img { left: 32%; top: 16.5%; width: 62%; }
-.mini .mini-label { left: 4%; width: 57%; font-size: 3.5cqi; font-weight: 700; font-family: var(--head); }
-.mini-label::after { content: ""; position: absolute; left: 28%; right: 0; top: 50%; border-top: 1px solid #fff; box-shadow: 0 -1px #333; }
-.mini .mini-caption { left: 4%; top: 90%; width: 92%; font-size: 3.2cqi; }
+.mini img { left: 30%; top: 20%; width: 54%; }
+.mini .mini-label { left: 4%; width: 48%; font-size: 3.5cqi; font-weight: 700; font-family: var(--head); }
+.mini-label::after { content: ""; position: absolute; left: 32%; right: 0; top: 50%; height: 1px; background: #333; border-block: 1px solid #fff; }
+.mini .mini-caption { left: 4%; top: 88%; width: 92%; font-size: 3.2cqi; }
 </style>
 </head>
 <body>
@@ -31,28 +31,28 @@
   </header>
 
   <main>
-    <figure class="stage" style="--ratio:1.2" aria-label="A picture page about a camera, with its own parts labelled">
+    <figure class="stage" style="--ratio:1.325" aria-label="A picture page about a camera, with its own parts labelled">
       <!-- --x --y --w: the object's corner and width, in % of the stage -->
-      <div class="object" style="--x:17%; --y:1.5%; --w:66%">
+      <div class="object" style="--x:21%; --y:2.2%; --w:58%">
         <div class="mini cut">
           <p class="mini-title">The twin-lens camera</p>
           <p class="mini-intro">One lens is for looking and the other takes the picture.</p>
           <img class="cut" src="rolleiflex.webp" alt="A Rolleiflex twin-lens camera, seen from the front">
-          <span class="mini-label" style="top:37.4%">Viewing<br>lens</span>
-          <span class="mini-label" style="top:60.7%">Taking<br>lens</span>
+          <span class="mini-label" style="top:39.5%">Viewing<br>lens</span>
+          <span class="mini-label" style="top:59.5%">Taking<br>lens</span>
           <p class="mini-caption"><b>Two lenses, one view</b> The upper lens shows the photographer nearly what the lower one will record.</p>
         </div>
       </div>
       <!-- --x --y: where the label's line leaves it, on the side of the picture its class names.
            data-at: the part it names. Both in % of the stage. -->
       <ol class="labels">
-        <li class="left" style="--x:16%; --y:5%" data-at="19.2 7.3"><b>Headline</b> <i>names the one idea the page is about</i></li>
-        <li class="left" style="--x:16%; --y:36%" data-at="19.2 39.1"><b>Label</b> <i>a word or two, read first, naming a part</i></li>
-        <li class="left" style="--x:16%; --y:84%" data-at="19.2 89.3"><b>Caption</b> <i>makes sense to someone who reads nothing else</i></li>
-        <li class="right" style="--x:84%; --y:8%" data-at="75.6 14"><b>Introduction</b> <i>says in a sentence or two why the subject matters</i></li>
-        <li class="right" style="--x:84%; --y:34%" data-at="70.9 31.2"><b>The object</b> <i>chosen before a word is written, and the largest thing here</i></li>
-        <li class="right" style="--x:84%; --y:60%" data-at="74.4 76.3"><b>Drop shadow</b> <i>makes a flat cut-out look solid enough to pick up</i></li>
-        <li class="right" style="--x:84%; --y:84%" data-at="79.7 82"><b>White ground</b> <i>keeps the attention on the object</i></li>
+        <li class="left" style="--x:20%; --y:5%" data-at="22.9 7.3"><b>Headline</b> <i>names the one idea the page is about</i></li>
+        <li class="left" style="--x:20%; --y:39%" data-at="22.9 42.3"><b>Label</b> <i>a word or two, read first, naming a part</i></li>
+        <li class="left" style="--x:20%; --y:82%" data-at="22.9 87"><b>Caption</b> <i>makes sense to someone who reads nothing else</i></li>
+        <li class="right" style="--x:80%; --y:5%" data-at="73.6 13"><b>Introduction</b> <i>says in a sentence or two why the subject matters</i></li>
+        <li class="right" style="--x:80%; --y:34%" data-at="64.5 32"><b>The object</b> <i>chosen before a word is written, and the largest thing here</i></li>
+        <li class="right" style="--x:80%; --y:60%" data-at="67 68"><b>Drop shadow</b> <i>makes a flat cut-out look solid enough to pick up</i></li>
+        <li class="right" style="--x:80%; --y:82%" data-at="75.5 77"><b>White ground</b> <i>keeps the attention on the object</i></li>
       </ol>
     </figure>
 

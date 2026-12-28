@@ -28,7 +28,8 @@
 .labels li::before { content: counter(label); grid-row: 1 / 3; }
 .labels b, .labels i { grid-column: 2; }
 .labels b { font-family: var(--head); }
-.labels i { color: var(--muted); }
+.labels i { color: var(--muted); text-wrap: balance; }
+.labels cite { font-style: normal; }
 .pin, .labels li::before { width: 24px; height: 24px; border-radius: 50%; background: var(--link); color: var(--bg);
   font: 700 14px/24px var(--head); text-align: center; }
 .pin { position: absolute; }
@@ -43,22 +44,22 @@
 .spread section > h2 { margin-bottom: 8px; }
 .spread section > .stage { margin-top: 24px; }
 .support img { background: #fff; margin-bottom: 10px; }
-.captions { display: grid; gap: 8px 36px; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); }
+.captions { display: grid; gap: 8px 36px; grid-template-columns: repeat(auto-fit, minmax(min(160px, 100%), 1fr)); }
 .credits { color: var(--muted); font-size: 13px; max-width: none; }
 
 @media print, (min-width: 1100px) {
-  .spread { max-width: 1800px; padding-top: 56px; display: grid; gap: 0 36px;
-    grid-template-columns: 22% minmax(0, 1fr); grid-template-rows: auto 1fr; }
+  .spread { max-width: 1400px; padding-top: 56px; display: grid; gap: 0 36px;
+    grid-template-columns: 24% minmax(0, 1fr); grid-template-rows: auto 1fr; }
   .spread main { display: contents; }
   .spread header { align-self: start; }
   .spread main > * { grid-column: 1 / -1; }
   .spread main > .stage { grid-column: 2; grid-row: 1 / 3; align-self: start; }
-  .spread main > .support { grid-column: 1; grid-row: 2; }
+  .spread main > .support { grid-column: 1; grid-row: 2; align-self: end; }
   .spread > footer { grid-column: 1 / -1; }
   .support section { margin-bottom: 24px; }
   .print { justify-self: start; }
 
-  .stage { --label: clamp(13px, 1.4cqi, 18px); aspect-ratio: var(--ratio); margin-bottom: 28px; }
+  .stage { --label: clamp(13px, 1.4cqi, 15px); aspect-ratio: var(--ratio); margin-bottom: 28px; }
   .object { position: absolute; left: var(--x); top: var(--y); width: var(--w); margin: 0; }
   .leaders { display: block; position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
   .labels { display: block; }

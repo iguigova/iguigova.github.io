@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>How a DK book works, explained in pictures</title>
-<meta name="description" content="The thinking and the design behind Dorling Kindersley’s illustrated books, shown on an open spread about a butterfly.">
+<title>Why DK books look the way they do, explained in pictures</title>
+<meta name="description" content="What Dorling Kindersley’s books are built on: the ideas, the design choices and the reasons for them, and the milestones, shown with real objects on a white page.">
 <link rel="stylesheet" href="../../brand.css">
 <link rel="stylesheet" href="../picture.css">
 <script src="../../brand.js"></script>
@@ -19,31 +19,63 @@
 .book .intro { left: 3.5%; top: 15%; width: 17%; }
 .book > img { left: 22%; top: 17%; width: 56%; }
 .book .part { left: 3.5%; top: 85%; width: 26%; }
-.book .part::after { content: ""; position: absolute; left: 6cqi; width: 20cqi; top: 1.4cqi; border-top: 1px solid #333; box-shadow: 0 1px #fff; }
+.book .part::after { content: ""; position: absolute; left: 6cqi; width: 20cqi; top: 1.4cqi; height: 1px; background: #333; border-block: 1px solid #fff; }
 .book .part i { display: block; }
 .book .detail { left: 82%; width: 14.5%; }
 .book .detail b { display: block; }
 .book .detail img { margin-bottom: .6cqi; border-radius: 50%; }
-.step { position: relative; container-type: inline-size; }
-.step span { position: absolute; font: 700 5.4cqi/1 var(--head); }
-.step span::after { content: ""; position: absolute; top: 50%; border-top: 1px solid #333; box-shadow: 0 1px #fff; }
-.step .feeler { left: 47%; top: 2%; } .step .feeler::after { left: 61%; top: 120%; height: 5.5cqi; border: 0; border-left: 1px solid #333; }
-.step .tail { left: 38%; top: 92%; } .step .tail::after { right: 105%; width: 15cqi; }
+.object > svg { display: block; width: 100%; height: auto; }
 </style>
 </head>
 <body>
 <div class="wrap spread">
   <header>
     <div>
-      <h1>How a DK book works</h1>
-      <p class="tag">Peter Kindersley’s Eyewitness books put one real thing on a white page and arrange everything else around it. Short notes beside the picture say what you are looking at.</p>
+      <h1>Why DK books look the way they do</h1>
+      <p class="tag">Peter Kindersley, who founded DK with Christopher Dorling, once explained the style with an apple. Photograph one as it is, preferably on white, and it is “a beautiful thing in its own right”.</p>
     </div>
   </header>
 
   <main>
-    <figure class="stage" style="--ratio:1.42" aria-label="An open book with a butterfly across both pages, its design features labelled">
+    <figure class="stage" style="--ratio:1.35" aria-label="An apple on a white page, with the ideas behind the style labelled round it">
       <!-- --x --y --w: the object's corner and width, in % of the stage -->
-      <div class="object" style="--x:16.5%; --y:17%; --w:67%">
+      <div class="object" style="--x:32%; --y:23%; --w:36%"><img class="cut" src="apple.webp" alt="A red and yellow apple covered in drops of water"></div>
+      <!-- --x --y: where the label's line leaves it, on the side of the picture its class names.
+           data-at: the part it names. Both in % of the stage. -->
+      <ol class="labels">
+        <li class="above" style="--x:50%; --y:12%; --w:30%" data-at="36.7 29.3"><b>White page</b> <i>strips away “all other associations” and “concentrates the mind”</i></li>
+        <li class="left" style="--x:21%; --y:34%; --w:18%" data-at="36.7 40.5"><b>A real thing</b> <i>photographed “exactly as it is”</i></li>
+        <li class="left" style="--x:21%; --y:72%; --w:18%" data-at="39.2 64.8"><b>Actual size</b> <i>used wherever the page allows</i></li>
+        <li class="right" style="--x:79%; --y:34%; --w:18%" data-at="63.7 37.6"><b>No decoration</b> <i>the apple is left to be beautiful by itself</i></li>
+        <li class="right" style="--x:79%; --y:72%; --w:18%" data-at="65.5 66.7"><b>Drop shadow</b> <i>makes a flat picture look solid</i></li>
+      </ol>
+    </figure>
+
+    <div class="support">
+      <section>
+        <h2>Why the words are so short</h2>
+        <div>
+          <p>Kindersley found that people take in pictures quickly and words slowly. He wanted to “slow down the pictures and speed up the text”, <a href="https://childrenssoftware.com/kindersley.html">he said</a>, so that they work together. He called the style lexigraphic.</p>
+        </div>
+      </section>
+      <section>
+        <h2>The motto</h2>
+        <div>
+          <p>“Through the picture I see reality, and through the word I understand it.”</p>
+        </div>
+      </section>
+      <section>
+        <h2>Where the idea of choice came from</h2>
+        <div>
+          <p>One of his children found words easy and the other had no interest in them. A DK page lets either kind of reader begin, from the text or from the picture.</p>
+        </div>
+      </section>
+    </div>
+
+    <section>
+      <h2>One spread, one idea</h2>
+      <figure class="stage" style="--ratio:2.1" aria-label="An open book with a butterfly across both pages, the parts of its design labelled">
+        <div class="object" style="--x:27%; --y:21%; --w:46%">
         <div class="book cut">
           <p class="headline">Swallowtail</p>
           <p class="intro">This one, <i>Papilio oribazus</i>, was photographed in Madagascar.</p>
@@ -52,69 +84,105 @@
           <div class="detail" style="top:7%"><img src="scales.webp" alt="Close-up of the blue band on the wing"><b>Blue band</b> runs down both pairs of wings.</div>
           <div class="detail" style="top:61%"><img src="tail.webp" alt="Close-up of the edge of the hindwing"><b>Pale edge</b> on every curve.</div>
         </div>
-      </div>
-      <!-- --x --y: where the label's line leaves it, on the side of the picture its class names.
-           data-at: the part it names. Both in % of the stage. -->
-      <ol class="labels">
-        <li class="above" style="--x:25%; --y:12%; --w:20%" data-at="25 19.4"><b>Headline and introduction</b> <i>set the subject up, yet a child may read them last</i></li>
-        <li class="above" style="--x:50%; --y:12%; --w:20%" data-at="50 18"><b>The spread</b> <i>two facing pages, complete in themselves</i></li>
-        <li class="above" style="--x:74%; --y:12%; --w:20%" data-at="67 22"><b>White page</b> <i>nothing competes with the object</i></li>
-        <li class="right" style="--x:84.5%; --y:29%" data-at="81 30"><b>Smaller pictures</b> <i>sit round the edge and each add a point</i></li>
-        <li class="right" style="--x:84.5%; --y:49%" data-at="64.6 54.5"><b>Drop shadow</b> <i>lifts the object off the paper</i></li>
-        <li class="below" style="--x:73%; --y:85%; --w:20%" data-at="76.8 75.4"><b>Caption</b> <i>explains one picture to someone who reads only that</i></li>
-        <li class="below" style="--x:24%; --y:85%; --w:20%" data-at="22.5 75"><b>Label and annotation</b> <i>name a part, then add a small detail in italics</i></li>
-        <li class="left" style="--x:15.5%; --y:48%" data-at="35.2 46.5"><b>One large object</b> <i>shown at its actual size where the page allows</i></li>
-      </ol>
-    </figure>
-
-    <div class="support">
-      <section>
-        <h2>Picture and words together</h2>
-        <div>
-          <p>“Through the picture I see reality, through the word I understand it” was <a href="https://eyemagazine.com/feature/article/in-the-beginning-was-the-picture">the motto</a>. Kindersley thought people take things in fastest when the two sit side by side.</p>
         </div>
-      </section>
-      <section>
-        <h2>Who makes one</h2>
-        <div>
-          <p>In 1994 each book had its own full-time editor and designer, and the author was usually the last to join.</p>
-        </div>
-      </section>
-      <section>
-        <h2>How far it went</h2>
-        <div>
-          <p>Eyewitness began in 1988 and had sold some 17 million books by 1994. DK now sells in <a href="https://dk.com/pages/about-dk">63 languages</a>.</p>
-        </div>
-      </section>
-    </div>
-
-    <section>
-      <h2>How the picture is made</h2>
-      <figure class="stage" style="--ratio:3.5" aria-label="One butterfly photograph turned into a labelled picture in four steps">
-        <div class="object" style="--x:1%; --y:3%; --w:21%"><img src="as-photographed.webp" alt="The butterfly as photographed, on a grey background"></div>
-        <div class="object" style="--x:26.6%; --y:3%; --w:21%"><img src="butterfly.webp" alt="The same butterfly with the background removed"></div>
-        <div class="object" style="--x:52.3%; --y:3%; --w:21%"><img class="cut" src="butterfly.webp" alt="The same butterfly with a soft shadow under it"></div>
-        <div class="object" style="--x:78%; --y:3%; --w:21%"><div class="step"><img class="cut" src="butterfly.webp" alt="The same butterfly with an antenna and a tail labelled"><span class="feeler">Antenna</span><span class="tail">Tail</span></div></div>
         <ol class="labels">
-          <li class="below" style="--x:11.5%; --y:75%; --w:21%" data-at="11.5 68"><b>Photograph it</b> <i>from above, on a plain ground</i></li>
-          <li class="below" style="--x:37.1%; --y:75%; --w:21%" data-at="37.1 68"><b>Cut it out</b> <i>so the page itself becomes the background</i></li>
-          <li class="below" style="--x:62.8%; --y:75%; --w:21%" data-at="62.8 68"><b>Give it a shadow</b> <i>so it looks solid again</i></li>
-          <li class="below" style="--x:88.5%; --y:75%; --w:21%" data-at="88.5 68"><b>Name its parts</b> <i>with a few short labels</i></li>
+        <li class="above" style="--x:29%; --y:14%; --w:20%" data-at="32.8 23.4"><b>Headline and introduction</b> <i>set the subject up, and are often read last</i></li>
+        <li class="above" style="--x:50%; --y:14%; --w:17%" data-at="50.0 21.0"><b>The spread</b> <i>two facing pages, complete in themselves</i></li>
+        <li class="right" style="--x:76%; --y:27%; --w:18%" data-at="71.3 34.2"><b>Smaller pictures</b> <i>sit round the edge and each make one more point</i></li>
+        <li class="right" style="--x:76%; --y:68%; --w:18%" data-at="71.1 79.9"><b>Caption</b> <i>explains one picture to someone who reads nothing else</i></li>
+        <li class="left" style="--x:24%; --y:43%; --w:18%" data-at="39.8 50.9"><b>One large object</b> <i>is what everyone sees first</i></li>
+        <li class="left" style="--x:24%; --y:71%; --w:18%" data-at="28.4 76.3"><b>Label</b> <i>names a part in bold, and is read next</i></li>
+        <li class="below" style="--x:37%; --y:89%; --w:18%" data-at="32.8 79.7"><b>Annotation</b> <i>adds one small detail, in italics</i></li>
         </ol>
       </figure>
     </section>
 
     <section>
-      <h2>What to take from it</h2>
+      <h2>Taken apart and cut open</h2>
+      <figure class="stage" style="--ratio:2.7" aria-label="The parts of a watch laid out, beside a nautilus shell cut in half">
+        <div class="object" style="--x:11%; --y:26%; --w:38%"><img src="watch.webp" alt="The parts of a watch movement laid out in rows on white"></div>
+        <div class="object" style="--x:66%; --y:17%; --w:17%"><img class="cut" src="shell.webp" alt="A nautilus shell cut in half, showing a spiral of chambers"></div>
+        <ol class="labels">
+        <li class="above" style="--x:17%; --y:17%; --w:13%" data-at="18.4 30.3"><b>Date ring</b> <i>carries the numbers 1 to 31</i></li>
+        <li class="above" style="--x:31%; --y:17%; --w:13%" data-at="30.8 39.0"><b>Coil</b> <i>wound from fine copper wire</i></li>
+        <li class="above" style="--x:45%; --y:17%; --w:13%" data-at="41.4 31.2"><b>Main plate</b> <i>holds everything else</i></li>
+        <li class="below" style="--x:14%; --y:83%; --w:13%" data-at="13.3 61.5"><b>Screws</b> <i>eight of them, laid out in rows</i></li>
+        <li class="below" style="--x:28%; --y:83%; --w:13%" data-at="21.5 61.9"><b>Gear wheels</b> <i>turn the hands</i></li>
+        <li class="left" style="--x:64%; --y:30%; --w:11%" data-at="72.1 48.7"><b>First chamber</b> <i>the shell started here</i></li>
+        <li class="left" style="--x:64%; --y:72%; --w:11%" data-at="67.7 57.2"><b>Old chambers</b> <i>sealed off as the animal grew</i></li>
+        <li class="right" style="--x:85%; --y:34%; --w:11%" data-at="78.2 35.5"><b>Living chamber</b> <i>the animal’s home, always the last one</i></li>
+        </ol>
+      </figure>
       <div class="captions">
-        <div><h3>Find the picture first</h3><p>In older books the text was written, then illustrations were found for it. Kindersley turned that round.</p></div>
-        <div><h3>Let people start anywhere</h3><p>A page has several ways in, and can usually be <a href="https://www.sla.org.uk/Public/Quarterly-News/Information_Books_DK.aspx">read in any order</a>.</p></div>
-        <div><h3>Make each layer stand alone</h3><p>Someone who reads only the labels, or only the captions, still learns something.</p></div>
-        <div><h3>Show the real thing</h3><p>A photograph suits readers of any age, more than an illustration does.</p></div>
+        <div><h3>Every piece in its place</h3><p>For <cite>Music</cite>, DK dismantled an electric guitar and annotated it <a href="https://eyemagazine.com/feature/article/in-the-beginning-was-the-picture">down to the screw that holds the strap</a>. In <cite>Bird</cite>, an owl’s wing was separated into its kinds of feather.</p></div>
+        <div><h3>The inside, all at once</h3><p>Stephen Biesty drew whole buildings and machines sliced open for <cite>Incredible Cross-Sections</cite> in 1992. It has sold <a href="https://en.wikipedia.org/wiki/Stephen_Biesty">over a million copies</a>.</p></div>
       </div>
     </section>
 
-    <p class="credits">Photo: <a href="https://commons.wikimedia.org/wiki/File:Swallowtail_Butterfly_(Papilio_oribazus)_(8539896308).jpg">Swallowtail Butterfly (Papilio oribazus)</a> by Bernard Dupont, <a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a>, cropped and background removed; the changed pictures are under the same licence. The facts come from <a href="https://eyemagazine.com/feature/article/in-the-beginning-was-the-picture">Eye magazine</a> in 1994, <a href="https://www.sla.org.uk/Public/Quarterly-News/Information_Books_DK.aspx">a publisher at DK</a> and <a href="https://dk.com/pages/about-dk">DK’s own site</a>. The open book is drawn for this page, which is not made by or connected with DK.</p>
+    <section>
+      <h2>Caught over time</h2>
+      <figure class="stage" style="--ratio:3.4" aria-label="One monarch chrysalis photographed on five days">
+        <div class="object" style="--x:1.0%; --y:3%; --w:17%"><img src="day-1.webp" alt="A bright green monarch chrysalis hanging from a leaf"></div>
+        <div class="object" style="--x:21.2%; --y:3%; --w:17%"><img src="day-6.webp" alt="The chrysalis, still green"></div>
+        <div class="object" style="--x:41.4%; --y:3%; --w:17%"><img src="day-12.webp" alt="The chrysalis, green and a little duller"></div>
+        <div class="object" style="--x:61.6%; --y:3%; --w:17%"><img src="day-13.webp" alt="The chrysalis, now nearly black"></div>
+        <div class="object" style="--x:81.8%; --y:3%; --w:17%"><img src="empty.webp" alt="The empty chrysalis, a torn, papery skin"></div>
+        <ol class="labels">
+        <li class="below" style="--x:9.5%; --y:78%; --w:17%" data-at="9.5 75.3"><b>Day 1</b> <i>smooth, green and shiny</i></li>
+        <li class="below" style="--x:29.7%; --y:78%; --w:17%" data-at="29.7 75.3"><b>Day 6</b> <i>green, with nothing to see from outside</i></li>
+        <li class="below" style="--x:49.9%; --y:78%; --w:17%" data-at="49.9 75.3"><b>Day 12</b> <i>still green</i></li>
+        <li class="below" style="--x:70.1%; --y:78%; --w:17%" data-at="70.1 75.3"><b>Day 13</b> <i>dark almost overnight, as the skin turns clear</i></li>
+        <li class="below" style="--x:90.3%; --y:78%; --w:17%" data-at="90.3 75.3"><b>Empty</b> <i>the butterfly has flown</i></li>
+        </ol>
+      </figure>
+      <div class="captions">
+        <div><h3>Photographs in a row</h3><p>Some things happen too slowly or too fast to watch, so the books show them as a row of photographs. <cite>Reptile</cite> follows a snake out of its egg, and <cite>Plant</cite> catches a Venus flytrap closing on a damselfly in two-fifths of a second.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>The reason behind each choice</h2>
+      <div class="captions">
+        <div><h3>Photographs</h3><p>They suit any age better than illustrations do. A publisher at DK calls them <a href="https://www.sla.org.uk/Public/Quarterly-News/Information_Books_DK.aspx">books for ages 8 to 80</a>.</p></div>
+        <div><h3>Several ways in</h3><p>Children are “tough customers”, and put a book down unless something catches them quickly. Every page has more than one place to start.</p></div>
+        <div><h3>The author last</h3><p>An editor and a designer work on a book <a href="https://www.shelf-awareness.com/theshelf/2014-06-24/dk_publishing:_better_by_design.html">as equal partners</a>. The author is usually the last to be signed up.</p></div>
+        <div><h3>Serif type</h3><p>Kindersley believed it was easier to read, so in 1994 the UK books used nothing else. The house faces were Palatino and Berkeley.</p></div>
+        <div><h3>Few words</h3><p>Short text is easy to translate. Selling one book in <a href="https://www.encyclopedia.com/books/politics-and-business-magazines/dorling-kindersley-holdings-plc">three dozen languages</a> helped pay for pages that often cost over £1,000 each to make.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Milestones</h2>
+      <p>Kindersley and Dorling started in 1974, in Kindersley’s London home, with £10,000 of savings. At first they made books for other publishers to sell.</p>
+      <figure class="stage" style="--ratio:3.7" aria-label="Five milestones in DK’s history, each shown by an object">
+        <div class="object" style="--x:5.5%; --y:15.0%; --w:9%"><img class="cut" src="camera.webp" alt="A twin-lens camera"></div>
+        <div class="object" style="--x:25.5%; --y:7.8%; --w:9%"><img class="cut" src="first-aid.webp" alt="A red first aid kit"></div>
+        <div class="object" style="--x:44.5%; --y:6.7%; --w:11%"><img class="cut" src="feather.webp" alt="A barn owl feather"></div>
+        <div class="object" style="--x:64.0%; --y:17.6%; --w:12%"><img class="cut" src="disc.webp" alt="A compact disc"></div>
+        <div class="object" style="--x:83.5%; --y:25.0%; --w:13%"><svg class="cut" viewBox="0 -2 110 84.6" role="img" aria-label="A stack of five books"><path d="M10 62l14 -9h76l-14 9z" fill="#a85445"/><path d="M86 62l14 -9v11l-14 9z" fill="#e9e2d2"/><path d="M10 62h76v11h-76z" fill="#8a3b2e"/><path d="M10 62h76v2.5h-76z" fill="#fff" opacity=".22"/><path d="M18 62v11M78 62v11" stroke="#fff" stroke-opacity=".45"/><path d="M15 49l14 -9h76l-14 9z" fill="#4a7a92"/><path d="M91 49l14 -9v11l-14 9z" fill="#e9e2d2"/><path d="M15 49h76v11h-76z" fill="#2f5d73"/><path d="M15 49h76v2.5h-76z" fill="#fff" opacity=".22"/><path d="M23 49v11M83 49v11" stroke="#fff" stroke-opacity=".45"/><path d="M7 36l14 -9h76l-14 9z" fill="#d6ab49"/><path d="M83 36l14 -9v11l-14 9z" fill="#e9e2d2"/><path d="M7 36h76v11h-76z" fill="#b98a2f"/><path d="M7 36h76v2.5h-76z" fill="#fff" opacity=".22"/><path d="M15 36v11M75 36v11" stroke="#fff" stroke-opacity=".45"/><path d="M14 23l14 -9h76l-14 9z" fill="#698a60"/><path d="M90 23l14 -9v11l-14 9z" fill="#e9e2d2"/><path d="M14 23h76v11h-76z" fill="#4d6b45"/><path d="M14 23h76v2.5h-76z" fill="#fff" opacity=".22"/><path d="M22 23v11M82 23v11" stroke="#fff" stroke-opacity=".45"/><path d="M9 10l14 -9h76l-14 9z" fill="#87638a"/><path d="M85 10l14 -9v11l-14 9z" fill="#e9e2d2"/><path d="M9 10h76v11h-76z" fill="#6b4a6e"/><path d="M9 10h76v2.5h-76z" fill="#fff" opacity=".22"/><path d="M17 10v11M77 10v11" stroke="#fff" stroke-opacity=".45"/></svg></div>
+        <ol class="labels">
+        <li class="below" style="--x:10%; --y:71%; --w:17%" data-at="10 62"><b>1976</b> <i><cite>The Book of Photography</cite> goes on to sell a million copies</i></li>
+        <li class="below" style="--x:30%; --y:71%; --w:17%" data-at="30 62"><b>1982</b> <i><cite>First Aid Manual</cite> is the first book under DK’s own name</i></li>
+        <li class="below" style="--x:50%; --y:71%; --w:17%" data-at="50 62"><b>1988</b> <i><cite>Bird</cite> begins the Eyewitness series</i></li>
+        <li class="below" style="--x:70%; --y:71%; --w:17%" data-at="70 62"><b>1991</b> <i>DK moves into multimedia, starting with <cite>Musical Instruments</cite> on CD-ROM</i></li>
+        <li class="below" style="--x:90%; --y:71%; --w:17%" data-at="90 62"><b>2000</b> <i>Pearson buys DK, which was left with millions of unsold Star Wars books</i></li>
+        </ol>
+      </figure>
+      <p>Rival publishers called the change in children’s reference books “the DK revolution”. DK is now part of Penguin Random House and sells in <a href="https://dk.com/pages/about-dk">63 languages</a>.</p>
+    </section>
+
+    <section>
+      <h2>What to take from it</h2>
+      <div class="captions">
+        <div><h3>Explain one thing</h3><p>Give each page a single idea, complete enough to be read alone.</p></div>
+        <div><h3>Find the picture first</h3><p>Then write only what the picture cannot show.</p></div>
+        <div><h3>Make it look real</h3><p>Use the actual thing, cut out on white with a shadow. Open it up when the inside matters.</p></div>
+        <div><h3>Write in layers</h3><p>Labels, annotations, captions and introduction should each make sense to someone who reads nothing else.</p></div>
+        <div><h3>Let the subject set the layout</h3><p>DK’s art director said in 2014 that they <a href="https://www.shelf-awareness.com/theshelf/2014-06-24/dk_publishing:_better_by_design.html">design pages rather than decorate them</a>, and that there is no formula.</p></div>
+      </div>
+    </section>
+
+    <p class="credits">Photos: <a href="https://commons.wikimedia.org/wiki/File:Wet_apple_isolated_on_white.jpg">Wet apple isolated on white</a> by robin_24, <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a>; <a href="https://commons.wikimedia.org/wiki/File:Swallowtail_Butterfly_(Papilio_oribazus)_(8539896308).jpg">Swallowtail Butterfly (Papilio oribazus)</a> by Bernard Dupont, <a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a>; <a href="https://commons.wikimedia.org/wiki/File:ETA-ESA_955.412,_contents_1.png">ETA-ESA 955.412, contents 1</a> by Kaffe42, <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a>; <a href="https://commons.wikimedia.org/wiki/File:Inside_Nautilus_Pompilius.jpg">Inside Nautilus Pompilius</a> by Philippe Alès, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>; <a href="https://commons.wikimedia.org/wiki/File:Monarch_chrysalis_on_common_milkweed_(day_1)_(50191244108).jpg">Monarch chrysalis</a> on five days by Courtney Celley, U.S. Fish and Wildlife Service, public domain; <a href="https://commons.wikimedia.org/wiki/File:Rolleiflex_Baby_de_face.jpg">Rolleiflex Baby de face</a> by Eusebius, <a href="https://creativecommons.org/licenses/by/3.0">CC BY 3.0</a>; <a href="https://commons.wikimedia.org/wiki/File:First-aid_travel_kit_1.jpg">First-aid travel kit 1</a> by Renée Kools, <a href="https://creativecommons.org/licenses/by/4.0">CC BY 4.0</a>; <a href="https://commons.wikimedia.org/wiki/File:Comparison_primary_secondary.jpg">Comparison primary secondary</a> by S. Seyfert, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>; <a href="https://commons.wikimedia.org/wiki/File:Compact_Disc.png">Compact Disc</a> by liamz2r, Public domain. All were cropped, and all but the chrysalis had their backgrounds removed or whitened; changed pictures stay under the licence of the original. The open book and the stack of books are drawn for this page. The facts come from <a href="https://childrenssoftware.com/kindersley.html">an interview with Peter Kindersley</a> in 1997, <a href="https://eyemagazine.com/feature/article/in-the-beginning-was-the-picture">Eye magazine</a> in 1994, <a href="https://www.encyclopedia.com/books/politics-and-business-magazines/dorling-kindersley-holdings-plc">a company history</a>, <a href="https://www.shelf-awareness.com/theshelf/2014-06-24/dk_publishing:_better_by_design.html">DK’s art director</a> in 2014, <a href="https://www.sla.org.uk/Public/Quarterly-News/Information_Books_DK.aspx">a publisher at DK</a>, <a href="https://en.wikipedia.org/wiki/Dorling_Kindersley">Wikipedia</a> and <a href="https://dk.com/pages/about-dk">DK’s own site</a>. This page is not made by or connected with DK.</p>
     <button class="print" type="button">Print or save as PDF</button>
   </main>
 
