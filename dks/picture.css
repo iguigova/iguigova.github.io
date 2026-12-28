@@ -1,62 +1,85 @@
 /* The picture pages' own rules, over brand.css: a spread, with the title and
-   the captions down the left and a stage on the right holding one object with
-   labels around it. The stage is white in both themes, because the object is
-   cut out for white, so it takes brand.css's light colours. On a wide window
-   and on paper each label is joined to its part by a line; on a narrow window
-   everything is one column and the labels are a numbered list under the
-   object. Everything on the wide stage is placed in % of it and its type scales
-   with it, so a line meets its label at every size. */
-@page { size: A4 landscape; margin: 8mm; }
+   the captions down the left and a stage on the right holding the picture with
+   labels all round it. Under them come as many sections as the subject needs,
+   each the full width, with a stage of its own or a row of captions. A stage is
+   white in both themes, because its objects are cut out for white, so it takes
+   brand.css's light colours. On a wide window and on paper each label is joined
+   to its part by a line; on a narrower one everything is one column and the
+   labels are a numbered list under the picture. Everything on the wide stage is
+   placed in % of it. A label hangs from the point its line leaves, on the side
+   its class names, so the two meet at every size of type. A pin sits on that
+   side of its point too, clear of the part it marks. */
+@page { size: landscape; margin: 8mm; }
 
 .stage { --ratio: 1.2; color-scheme: light; color: var(--ink); background: var(--bg);
   box-shadow: 0 0 0 12px var(--bg); position: relative; margin: 0 0 40px; container-type: inline-size; }
-.object { position: relative; }
+.object { position: relative; margin-bottom: 20px; }
 .object img, .support img { display: block; width: 100%; height: auto; }
 .cut { filter: drop-shadow(5px 7px 6px rgb(0 0 0 / .38)); }
 
 .leaders { display: none; }
-.leaders line { stroke: var(--rule); stroke-width: 1; vector-effect: non-scaling-stroke; }
-.labels { list-style: none; margin: 0; padding: 20px 0 0; max-width: none; display: grid; gap: 12px; counter-reset: label; }
-.labels li { margin: 0; display: grid; grid-template-columns: 32px 1fr; counter-increment: label; }
+.leaders line { stroke: var(--rule); stroke-width: 1; }
+.leaders circle { fill: var(--rule); }
+.leaders line.edge { stroke: #fff; stroke-width: 4; }
+.leaders circle.edge { fill: #fff; }
+.labels { list-style: none; margin: 0; padding: 0; max-width: none; display: grid; gap: 12px 24px;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); counter-reset: label; }
+.labels li { margin: 0; display: grid; grid-template-columns: 32px 1fr; align-content: start; counter-increment: label; }
 .labels li::before { content: counter(label); grid-row: 1 / 3; }
 .labels b, .labels i { grid-column: 2; }
 .labels b { font-family: var(--head); }
 .labels i { color: var(--muted); }
 .pin, .labels li::before { width: 24px; height: 24px; border-radius: 50%; background: var(--link); color: var(--bg);
   font: 700 14px/24px var(--head); text-align: center; }
-.pin { position: absolute; transform: translate(-50%, -50%); }
+.pin { position: absolute; }
+.pin.left { transform: translate(-100%, -50%); }
+.pin.right { transform: translate(0, -50%); }
+.pin.above { transform: translate(-50%, -100%); }
+.pin.below { transform: translate(-50%, 0); }
+.stage:has(.object ~ .object) { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 20px; }
+.stage .labels { grid-column: 1 / -1; }
 
+.spread section { display: block; }
+.spread section > h2 { margin-bottom: 8px; }
+.spread section > .stage { margin-top: 24px; }
 .support img { background: #fff; margin-bottom: 10px; }
+.captions { display: grid; gap: 8px 36px; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); }
 .credits { color: var(--muted); font-size: 13px; max-width: none; }
 
-@media print, (min-width: 960px) {
-  .spread { max-width: 1400px; padding-top: 56px; display: grid; gap: 0 36px;
-    grid-template-columns: 24% minmax(0, 1fr); grid-template-rows: auto 1fr; }
+@media print, (min-width: 1100px) {
+  .spread { max-width: 1800px; padding-top: 56px; display: grid; gap: 0 36px;
+    grid-template-columns: 22% minmax(0, 1fr); grid-template-rows: auto 1fr; }
   .spread main { display: contents; }
   .spread header { align-self: start; }
-  .stage { grid-column: 2; grid-row: 1 / 3; align-self: start; aspect-ratio: var(--ratio); margin-bottom: 28px; }
-  .support { grid-column: 1; align-self: end; }
-  .support section { display: block; margin-bottom: 24px; }
-  .support section > h2 { margin-bottom: 8px; }
-  .credits, .spread > footer { grid-column: 1 / -1; }
+  .spread main > * { grid-column: 1 / -1; }
+  .spread main > .stage { grid-column: 2; grid-row: 1 / 3; align-self: start; }
+  .spread main > .support { grid-column: 1; grid-row: 2; }
+  .spread > footer { grid-column: 1 / -1; }
+  .support section { margin-bottom: 24px; }
   .print { justify-self: start; }
 
-  .object { position: absolute; left: var(--x); top: var(--y); width: var(--w); }
+  .stage { --label: clamp(13px, 1.4cqi, 18px); aspect-ratio: var(--ratio); margin-bottom: 28px; }
+  .object { position: absolute; left: var(--x); top: var(--y); width: var(--w); margin: 0; }
   .leaders { display: block; position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-  .labels { display: block; padding: 0; }
-  .labels li { display: block; position: absolute; left: var(--x); top: var(--y); width: var(--w, 18%);
-    font-size: 1.45cqi; line-height: 1.35; }
-  .labels .before { text-align: right; }
+  .labels { display: block; }
+  .labels li { display: block; position: absolute; left: var(--x); top: var(--y); width: var(--w, 15%);
+    font-size: var(--label); line-height: 1.35; }
+  .labels .left { transform: translate(calc(-100% - .5em), -.75em); text-align: right; }
+  .labels .right { transform: translate(.5em, -.75em); }
+  .labels .above { transform: translate(-50%, calc(-100% - .3em)); text-align: center; }
+  .labels .below { transform: translate(-50%, .3em); text-align: center; }
   .labels li::before, .pin { display: none; }
   .labels b, .labels i { display: block; }
-  .labels b { font-size: 1.6cqi; }
+  .labels b { font-size: 1.1em; }
 }
 
 @media print {
   :root, :root[data-theme] { color-scheme: light; }
   body { font-size: 12px; line-height: 1.45; }
+  h1 { font-size: 28px; }
   .spread { max-width: none; padding: 0; }
   .print, .spread > footer { display: none; }
-  .stage { box-shadow: none; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .stage { --label: clamp(11px, 1.4cqi, 14px); box-shadow: none; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .stage, .spread section { break-inside: avoid; }
   .credits { font-size: 10px; margin: 0; }
 }

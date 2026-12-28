@@ -1,53 +1,81 @@
-/* Draws each label's line on the wide stage, and its pin on the narrow one,
-   from the one point the label states in data-at. A classic script in a block,
-   not a module, so a page opened from disk runs it too. Load it with defer. */
+/* Draws each label's line on a wide stage, and its pin on a narrow one, from
+   the two points the label states: --x --y, where its line leaves it, and
+   data-at, the part it names. A page holds any number of stages, and a stage
+   any number of objects. A classic script in a block, not a module, so a page
+   opened from disk runs it too. Load it with defer. */
 {
-  const LABEL_WIDTH = 18;
-  const LABEL_MIDLINE = 1.3;
-  const LEADER_GAP = 0.8;
   const SVG = 'http://www.w3.org/2000/svg';
-  const stage = document.querySelector('.stage');
-  const object = stage.querySelector('.object');
-  const labels = [...stage.querySelectorAll('.labels li')];
+  const DOT_RADIUS = 2.5;
+  const EDGE = 1.5;
+
   const stated = (el, name) => parseFloat(el.style.getPropertyValue(name));
   const target = (label) => label.dataset.at.split(' ').map(Number);
+  const percent = (value) => `${value}%`;
 
-  const addLeader = (svg, label) => {
-    const [x, y] = target(label);
-    const from = stated(label, '--x');
-    const width = stated(label, '--w') || LABEL_WIDTH;
-    const before = from < x;
-    const line = document.createElementNS(SVG, 'line');
-    const ends = {
-      x1: before ? from + width + LEADER_GAP : from - LEADER_GAP,
-      y1: stated(label, '--y') + LABEL_MIDLINE,
-      x2: x,
-      y2: y,
-    };
-    label.classList.toggle('before', before);
-    Object.entries(ends).forEach(([end, at]) => line.setAttribute(end, `${at}%`));
-    svg.append(line);
+  const shape = (name, attributes) => {
+    const el = document.createElementNS(SVG, name);
+    Object.entries(attributes).forEach(([key, value]) => el.setAttribute(key, value));
+    return el;
   };
 
-  const addPin = (label, i) => {
-    const [x, y] = target(label);
-    const ratio = parseFloat(getComputedStyle(stage).getPropertyValue('--ratio'));
+  // The edge is the same line and dot, wider and in white, drawn underneath, so
+  // the leader shows on a dark object too.
+  const leader = (label) => {
+    const [x2, y2] = target(label).map(percent);
+    const line = { x1: percent(stated(label, '--x')), y1: percent(stated(label, '--y')), x2, y2 };
+    const dot = { cx: x2, cy: y2 };
+    return [
+      shape('line', { ...line, class: 'edge' }),
+      shape('circle', { ...dot, r: DOT_RADIUS + EDGE, class: 'edge' }),
+      shape('line', line),
+      shape('circle', { ...dot, r: DOT_RADIUS }),
+    ];
+  };
+
+  const addLeaders = (stage, labels) => {
+    const svg = shape('svg', { class: 'leaders', 'aria-hidden': 'true' });
+    svg.append(...labels.flatMap(leader));
+    stage.querySelector('.labels').before(svg);
+  };
+
+  // An object's box in % of the stage, as the wide layout places it. Its height
+  // comes from its own proportions, which are the same in both layouts.
+  const placed = (ratio) => (object) => {
     const width = stated(object, '--w');
     const height = width * (object.offsetHeight / object.offsetWidth) * ratio;
-    const pin = document.createElement('span');
-    pin.className = 'pin';
-    pin.setAttribute('aria-hidden', 'true');
-    pin.textContent = i + 1;
-    pin.style.left = `${((x - stated(object, '--x')) / width) * 100}%`;
-    pin.style.top = `${((y - stated(object, '--y')) / height) * 100}%`;
-    object.append(pin);
+    return { object, left: stated(object, '--x'), top: stated(object, '--y'), width, height };
   };
 
-  const svg = document.createElementNS(SVG, 'svg');
-  svg.setAttribute('class', 'leaders');
-  svg.setAttribute('aria-hidden', 'true');
-  object.after(svg);
-  labels.forEach((label) => addLeader(svg, label));
-  addEventListener('load', () => labels.forEach(addPin));
+  const outside = (at, start, length) => Math.max(start - at, 0, at - start - length);
+  const distance = ([x, y]) => (box) =>
+    Math.hypot(outside(x, box.left, box.width), outside(y, box.top, box.height));
+
+  const nearest = (point, boxes) => {
+    const away = distance(point);
+    return boxes.reduce((best, box) => (away(box) < away(best) ? box : best));
+  };
+
+  const addPin = (boxes) => (label, i) => {
+    const [x, y] = target(label);
+    const box = nearest([x, y], boxes);
+    const pin = document.createElement('span');
+    pin.className = `pin ${label.className}`;
+    pin.setAttribute('aria-hidden', 'true');
+    pin.textContent = i + 1;
+    pin.style.left = percent(((x - box.left) / box.width) * 100);
+    pin.style.top = percent(((y - box.top) / box.height) * 100);
+    box.object.append(pin);
+  };
+
+  const addPins = (stage, labels) => {
+    const ratio = parseFloat(getComputedStyle(stage).getPropertyValue('--ratio'));
+    labels.forEach(addPin([...stage.querySelectorAll('.object')].map(placed(ratio))));
+  };
+
+  document.querySelectorAll('.stage').forEach((stage) => {
+    const labels = [...stage.querySelectorAll('.labels li')];
+    addLeaders(stage, labels);
+    addEventListener('load', () => addPins(stage, labels));
+  });
   document.querySelector('.print').addEventListener('click', () => print());
 }

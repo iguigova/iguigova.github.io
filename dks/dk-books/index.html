@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How a DK book works, explained in pictures</title>
+<meta name="description" content="The thinking and the design behind Dorling Kindersley’s illustrated books, shown on an open spread about a butterfly.">
+<link rel="stylesheet" href="../../brand.css">
+<link rel="stylesheet" href="../picture.css">
+<script src="../../brand.js"></script>
+<script src="../../analytics.js"></script>
+<script src="../picture.js" defer></script>
+<style>
+.book { position: relative; aspect-ratio: 432 / 276; background: linear-gradient(90deg, transparent 44%, rgb(0 0 0 / .05) 48%, rgb(0 0 0 / .2) 50%, rgb(0 0 0 / .04) 51%, transparent 55%) #fff;
+  border: 1px solid var(--hair); border-radius: 2px; container-type: inline-size; }
+.book > * { position: absolute; margin: 0; max-width: none; font-size: 2.3cqi; line-height: 1.25; }
+.book b { font-family: var(--head); }
+.book .headline { left: 3.5%; top: 4%; font: 400 5.4cqi/1 var(--head); color: var(--title); }
+.book .intro { left: 3.5%; top: 15%; width: 17%; }
+.book > img { left: 22%; top: 17%; width: 56%; }
+.book .part { left: 3.5%; top: 85%; width: 26%; }
+.book .part::after { content: ""; position: absolute; left: 6cqi; width: 20cqi; top: 1.4cqi; border-top: 1px solid #333; box-shadow: 0 1px #fff; }
+.book .part i { display: block; }
+.book .detail { left: 82%; width: 14.5%; }
+.book .detail b { display: block; }
+.book .detail img { margin-bottom: .6cqi; border-radius: 50%; }
+.step { position: relative; container-type: inline-size; }
+.step span { position: absolute; font: 700 5.4cqi/1 var(--head); }
+.step span::after { content: ""; position: absolute; top: 50%; border-top: 1px solid #333; box-shadow: 0 1px #fff; }
+.step .feeler { left: 47%; top: 2%; } .step .feeler::after { left: 61%; top: 120%; height: 5.5cqi; border: 0; border-left: 1px solid #333; }
+.step .tail { left: 38%; top: 92%; } .step .tail::after { right: 105%; width: 15cqi; }
+</style>
+</head>
+<body>
+<div class="wrap spread">
+  <header>
+    <div>
+      <h1>How a DK book works</h1>
+      <p class="tag">Peter Kindersley’s Eyewitness books put one real thing on a white page and arrange everything else around it. Short notes beside the picture say what you are looking at.</p>
+    </div>
+  </header>
+
+  <main>
+    <figure class="stage" style="--ratio:1.42" aria-label="An open book with a butterfly across both pages, its design features labelled">
+      <!-- --x --y --w: the object's corner and width, in % of the stage -->
+      <div class="object" style="--x:16.5%; --y:17%; --w:67%">
+        <div class="book cut">
+          <p class="headline">Swallowtail</p>
+          <p class="intro">This one, <i>Papilio oribazus</i>, was photographed in Madagascar.</p>
+          <img class="cut" src="butterfly.webp" alt="A black swallowtail butterfly with bright blue bands, wings spread">
+          <p class="part"><b>Tail</b> <i>one on each hindwing</i></p>
+          <div class="detail" style="top:7%"><img src="scales.webp" alt="Close-up of the blue band on the wing"><b>Blue band</b> runs down both pairs of wings.</div>
+          <div class="detail" style="top:61%"><img src="tail.webp" alt="Close-up of the edge of the hindwing"><b>Pale edge</b> on every curve.</div>
+        </div>
+      </div>
+      <!-- --x --y: where the label's line leaves it, on the side of the picture its class names.
+           data-at: the part it names. Both in % of the stage. -->
+      <ol class="labels">
+        <li class="above" style="--x:25%; --y:12%; --w:20%" data-at="25 19.4"><b>Headline and introduction</b> <i>set the subject up, yet a child may read them last</i></li>
+        <li class="above" style="--x:50%; --y:12%; --w:20%" data-at="50 18"><b>The spread</b> <i>two facing pages, complete in themselves</i></li>
+        <li class="above" style="--x:74%; --y:12%; --w:20%" data-at="67 22"><b>White page</b> <i>nothing competes with the object</i></li>
+        <li class="right" style="--x:84.5%; --y:29%" data-at="81 30"><b>Smaller pictures</b> <i>sit round the edge and each add a point</i></li>
+        <li class="right" style="--x:84.5%; --y:49%" data-at="64.6 54.5"><b>Drop shadow</b> <i>lifts the object off the paper</i></li>
+        <li class="below" style="--x:73%; --y:85%; --w:20%" data-at="76.8 75.4"><b>Caption</b> <i>explains one picture to someone who reads only that</i></li>
+        <li class="below" style="--x:24%; --y:85%; --w:20%" data-at="22.5 75"><b>Label and annotation</b> <i>name a part, then add a small detail in italics</i></li>
+        <li class="left" style="--x:15.5%; --y:48%" data-at="35.2 46.5"><b>One large object</b> <i>shown at its actual size where the page allows</i></li>
+      </ol>
+    </figure>
+
+    <div class="support">
+      <section>
+        <h2>Picture and words together</h2>
+        <div>
+          <p>“Through the picture I see reality, through the word I understand it” was <a href="https://eyemagazine.com/feature/article/in-the-beginning-was-the-picture">the motto</a>. Kindersley thought people take things in fastest when the two sit side by side.</p>
+        </div>
+      </section>
+      <section>
+        <h2>Who makes one</h2>
+        <div>
+          <p>In 1994 each book had its own full-time editor and designer, and the author was usually the last to join.</p>
+        </div>
+      </section>
+      <section>
+        <h2>How far it went</h2>
+        <div>
+          <p>Eyewitness began in 1988 and had sold some 17 million books by 1994. DK now sells in <a href="https://dk.com/pages/about-dk">63 languages</a>.</p>
+        </div>
+      </section>
+    </div>
+
+    <section>
+      <h2>How the picture is made</h2>
+      <figure class="stage" style="--ratio:3.5" aria-label="One butterfly photograph turned into a labelled picture in four steps">
+        <div class="object" style="--x:1%; --y:3%; --w:21%"><img src="as-photographed.webp" alt="The butterfly as photographed, on a grey background"></div>
+        <div class="object" style="--x:26.6%; --y:3%; --w:21%"><img src="butterfly.webp" alt="The same butterfly with the background removed"></div>
+        <div class="object" style="--x:52.3%; --y:3%; --w:21%"><img class="cut" src="butterfly.webp" alt="The same butterfly with a soft shadow under it"></div>
+        <div class="object" style="--x:78%; --y:3%; --w:21%"><div class="step"><img class="cut" src="butterfly.webp" alt="The same butterfly with an antenna and a tail labelled"><span class="feeler">Antenna</span><span class="tail">Tail</span></div></div>
+        <ol class="labels">
+          <li class="below" style="--x:11.5%; --y:75%; --w:21%" data-at="11.5 68"><b>Photograph it</b> <i>from above, on a plain ground</i></li>
+          <li class="below" style="--x:37.1%; --y:75%; --w:21%" data-at="37.1 68"><b>Cut it out</b> <i>so the page itself becomes the background</i></li>
+          <li class="below" style="--x:62.8%; --y:75%; --w:21%" data-at="62.8 68"><b>Give it a shadow</b> <i>so it looks solid again</i></li>
+          <li class="below" style="--x:88.5%; --y:75%; --w:21%" data-at="88.5 68"><b>Name its parts</b> <i>with a few short labels</i></li>
+        </ol>
+      </figure>
+    </section>
+
+    <section>
+      <h2>What to take from it</h2>
+      <div class="captions">
+        <div><h3>Find the picture first</h3><p>In older books the text was written, then illustrations were found for it. Kindersley turned that round.</p></div>
+        <div><h3>Let people start anywhere</h3><p>A page has several ways in, and can usually be <a href="https://www.sla.org.uk/Public/Quarterly-News/Information_Books_DK.aspx">read in any order</a>.</p></div>
+        <div><h3>Make each layer stand alone</h3><p>Someone who reads only the labels, or only the captions, still learns something.</p></div>
+        <div><h3>Show the real thing</h3><p>A photograph suits readers of any age, more than an illustration does.</p></div>
+      </div>
+    </section>
+
+    <p class="credits">Photo: <a href="https://commons.wikimedia.org/wiki/File:Swallowtail_Butterfly_(Papilio_oribazus)_(8539896308).jpg">Swallowtail Butterfly (Papilio oribazus)</a> by Bernard Dupont, <a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a>, cropped and background removed; the changed pictures are under the same licence. The facts come from <a href="https://eyemagazine.com/feature/article/in-the-beginning-was-the-picture">Eye magazine</a> in 1994, <a href="https://www.sla.org.uk/Public/Quarterly-News/Information_Books_DK.aspx">a publisher at DK</a> and <a href="https://dk.com/pages/about-dk">DK’s own site</a>. The open book is drawn for this page, which is not made by or connected with DK.</p>
+    <button class="print" type="button">Print or save as PDF</button>
+  </main>
+
+  <footer>
+    <div class="line"><a href="../">All picture pages</a> · <a href="../../">Ilka Guigova</a></div>
+    <div class="band" aria-hidden="true"></div>
+  </footer>
+</div>
+</body>
+</html>
