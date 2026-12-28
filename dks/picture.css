@@ -1,0 +1,64 @@
+/* The picture pages' own rules, over brand.css: a stage holding one object with
+   labels around it. The stage is white in both themes, because the object is
+   cut out for white, so it takes brand.css's light colours. On a wide window
+   the labels stand beside the object, each joined to its part by a line; on a
+   narrow one they are a numbered list under it. Everything on the wide stage
+   is placed in % of it and its type scales with it, so a line meets its label
+   at every size. It prints on A4, with the captions beside
+   the stage, in the light theme. */
+@page { size: A4 landscape; margin: 8mm; }
+
+.stage { --ratio: 1.2; color-scheme: light; color: var(--ink); background: var(--bg);
+  box-shadow: 0 0 0 12px var(--bg); position: relative; margin: 0 0 40px; container-type: inline-size; }
+.object { position: relative; }
+.object img, .support img { display: block; width: 100%; height: auto; }
+.cut { filter: drop-shadow(5px 7px 6px rgb(0 0 0 / .38)); }
+
+.leaders { display: none; }
+.leaders line { stroke: var(--rule); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.labels { list-style: none; margin: 0; padding: 20px 0 0; max-width: none; display: grid; gap: 12px; counter-reset: label; }
+.labels li { margin: 0; display: grid; grid-template-columns: 32px 1fr; counter-increment: label; }
+.labels li::before { content: counter(label); grid-row: 1 / 3; }
+.labels b, .labels i { grid-column: 2; }
+.labels b { font-family: var(--head); }
+.labels i { color: var(--muted); }
+.pin, .labels li::before { width: 24px; height: 24px; border-radius: 50%; background: var(--link); color: var(--bg);
+  font: 700 14px/24px var(--head); text-align: center; }
+.pin { position: absolute; transform: translate(-50%, -50%); }
+
+.support img { background: #fff; margin-bottom: 10px; }
+.credits { color: var(--muted); font-size: 13px; max-width: none; }
+
+.print { font: inherit; color: var(--link); background: var(--bg); min-height: 44px; padding: 0 12px;
+  border: 1px solid light-dark(#767676, #8a8a8a); border-radius: 3px; cursor: pointer; }
+.print:hover { border-color: var(--link); }
+
+@media print, (min-width: 900px) {
+  .stage { aspect-ratio: var(--ratio); }
+  .object { position: absolute; left: var(--x); top: var(--y); width: var(--w); }
+  .leaders { display: block; position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .labels { display: block; padding: 0; }
+  .labels li { display: block; position: absolute; left: var(--x); top: var(--y); width: var(--w, 18%);
+    font-size: 1.45cqi; line-height: 1.35; }
+  .labels .before { text-align: right; }
+  .labels li::before, .pin { display: none; }
+  .labels b, .labels i { display: block; }
+  .labels b { font-size: 1.6cqi; }
+}
+
+@media print {
+  :root, :root[data-theme] { color-scheme: light; }
+  body { font-size: 12px; line-height: 1.45; }
+  .wrap { max-width: none; padding: 0; }
+  .print, footer { display: none; }
+  header { padding-bottom: 8px; margin-bottom: 16px; }
+  h1 { font-size: 32px; }
+  .tag { max-width: none; }
+  main { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 24px; }
+  .stage { grid-column: 2; grid-row: 1; width: min(145mm * var(--ratio), 185mm); margin: 0; box-shadow: none;
+    print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .support { grid-column: 1; grid-row: 1; }
+  .support section { display: block; margin-bottom: 14px; }
+  .support section > h2 { margin-bottom: 6px; }
+  .credits { grid-column: 1 / -1; font-size: 10px; margin: 0; }
+}
