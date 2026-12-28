@@ -21,6 +21,8 @@ look every one of those pages shares.
   after `brand.js`. It sends each page view to Google Analytics, which sets
   cookies, only on `iguigova.github.io`, so a page served locally counts
   nothing. Boca's extension carries no copy of it.
+- `dotclaude-card.png` is what a shared link to dotclaude's page or its map
+  shows. It is here because dotclaude's export refuses binary files.
 - [`style.html`](https://iguigova.github.io/style.html) shows `brand.css`
   with itself: every colour in both themes and its contrast, read from the
   stylesheet as the page opens, then the fonts, the type, and the hub,
