@@ -1,5 +1,5 @@
-/* The base style of every page and document I make: grey text on white, an
-   orange title, headings, links and buttons, a taupe rule under the header,
+/* The base style of every page and document I make: dark grey text on white, an
+   orange title, underlined orange links and orange buttons, a taupe rule under the header,
    hairline dividers, a dark footer band, a green for success only, a red for
    errors and a highlight, in a light and a dark theme. style.html shows it all and
    says how a page explains.
@@ -12,7 +12,7 @@
    ~/src/oceanhue/brand.css is a symlink to this file, so the same path works
    on the live site and offline. */
 :root {
-  --bg: light-dark(#ffffff, #0a0a0a); --ink: light-dark(#666666, #f2f2f2);
+  --bg: light-dark(#ffffff, #0a0a0a); --ink: light-dark(#333333, #f2f2f2);
   --muted: light-dark(#707070, #a3a3a3); --title: #cc6633;
   --link: light-dark(#af5811, #cc6714); --rule: #948979;
   --hair: light-dark(#cccccc, #262626); --band: #575352;
@@ -31,8 +31,12 @@
 body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.6 var(--sans); }
 .wrap { max-width: 980px; margin: 0 auto; padding-block: 40px 0;
   padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
-a { color: var(--link); text-decoration: none; }
-a:hover, a:focus-visible { text-decoration: underline; }
+/* Orange alone does not tell a link from the text round it, so a link is
+   underlined; one that is a whole heading, or part of a drawing, stands by
+   itself. */
+a { color: var(--link); text-decoration: underline 1px; text-underline-offset: .18em; }
+:is(h1, h2, h3) > a:only-child, svg a { text-decoration: none; }
+a:is(:hover, :focus-visible) { text-decoration: underline 2px; }
 :focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
 
 header { border-bottom: 4px solid var(--rule); padding-bottom: 14px; margin-bottom: 28px;
@@ -41,7 +45,7 @@ h1 { font-family: var(--head); color: var(--title); font-weight: 400; font-size:
 .tag { color: var(--muted); margin: 6px 0 0; }
 
 section { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 0 24px; margin-bottom: 34px; }
-section > h2 { font-family: var(--head); font-size: 13px; font-weight: 400; color: var(--link); margin: 0; padding: 4px 0 3px;
+section > h2 { font-family: var(--head); font-size: 13px; font-weight: 400; margin: 0; padding: 4px 0 3px;
   border-bottom: 1px solid var(--hair); align-self: start; letter-spacing: .02em; }
 section > div { min-width: 0; }
 h3 { font-family: var(--head); font-size: 16px; margin: 18px 0 4px; }
@@ -63,10 +67,12 @@ li::marker { color: var(--rule); }
 code, pre { font-family: var(--mono); font-size: 13px; background: var(--panel); border-radius: 3px; }
 code { padding: 1px 5px; }
 pre { padding: 10px 12px; overflow-x: auto; }
+pre code { padding: 0; }
 
-button { font: inherit; color: var(--link); background: var(--bg); min-height: 44px; padding: 0 12px;
+button, ::file-selector-button { font: inherit; color: var(--link); background: var(--bg); min-height: 44px; padding: 0 12px;
   border: 1px solid var(--line); border-radius: 3px; cursor: pointer; }
-button:hover { border-color: var(--link); }
+::file-selector-button { margin-right: 10px; }
+button:hover, ::file-selector-button:hover { border-color: var(--link); }
 button[type="submit"] { color: var(--bg); background: var(--link); border-color: var(--link); }
 button[type="submit"]:hover { text-decoration: underline; }
 button:disabled, button[aria-disabled="true"] { color: var(--muted); background: var(--bg); border-color: var(--line); cursor: progress; }

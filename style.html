@@ -27,7 +27,7 @@ th { font-weight: 400; color: var(--muted); font-size: 13px; }
 .sample { border: 1px solid var(--hair); padding: 16px; margin-top: 4px; }
 .sample header { margin-bottom: 14px; }
 .sample .name { font: 400 28px/1.05 var(--head); color: var(--title); margin: 0; }
-.sample .label { font: 400 13px var(--head); color: var(--link); border-bottom: 1px solid var(--hair); }
+.sample .label { font: 400 13px var(--head); border-bottom: 1px solid var(--hair); }
 .row { display: flex; gap: 8px; margin-bottom: 10px; }
 .sample .row { display: flex; justify-content: space-between; gap: 8px; }
 .sample .when { color: var(--muted); font-size: 13px; }
@@ -51,7 +51,7 @@ th { font-weight: 400; color: var(--muted); font-size: 13px; }
         <li class="left" style="--x:18%; --y:24%; --w:17%" data-at="20.7 28.7" data-part="h1"><b>Title</b> <i>names the one idea of the page</i></li>
         <li class="left" style="--x:18%; --y:35%; --w:17%" data-at="20.7 34" data-part=".tag"><b>Introduction</b> <i>says why the subject matters</i></li>
         <li class="left" style="--x:18%; --y:46%; --w:17%" data-at="20.7 46.3" data-part=".support h2"><b>Section label</b> <i>a few plain words over a thin line</i></li>
-        <li class="left" style="--x:18%; --y:57%; --w:17%" data-at="21.3 53.3" data-part=".support a"><b>Link</b> <i>orange, and underlined when you point at it</i></li>
+        <li class="left" style="--x:18%; --y:57%; --w:17%" data-at="21.3 53.3" data-part=".support a"><b>Link</b> <i>orange, and underlined in a sentence</i></li>
         <li class="left" style="--x:18%; --y:71%; --w:17%" data-at="20.7 68.5" data-part=".support section:last-child p"><b>Caption</b> <i>explains one thing in a sentence or two</i></li>
         <li class="right" style="--x:82%; --y:19%; --w:17%" data-at="77.6 22.4" data-part=".theme-switch"><b>Theme switch</b> <i>light or dark, kept on every page</i></li>
         <li class="right" style="--x:82%; --y:37%; --w:17%" data-at="76 43.2" data-part=".labels .right i"><b>Annotation</b> <i>adds one detail, in italics</i></li>
@@ -110,7 +110,7 @@ th { font-weight: 400; color: var(--muted); font-size: 13px; }
 
     <section>
       <h2>Colours</h2>
-      <p>Orange is the one bright colour. Green is only for success, and red only for errors.</p>
+      <p>Orange is the one bright colour, mostly for the title, links and buttons. Green is only for success, and red only for errors.</p>
       <div class="scroll"><table>
         <thead><tr><th scope="col">Token</th><th scope="col">Light</th><th scope="col">Dark</th><th scope="col">Use</th></tr></thead>
         <tbody id="colours"></tbody>
@@ -205,8 +205,8 @@ document.querySelector('form.row').addEventListener('submit', (event) => event.p
   const root = document.documentElement;
   const sheet = [...document.styleSheets].find(s => s.href && s.href.endsWith('/brand.css'));
   const USES = {
-    '--bg': 'the page', '--ink': 'text', '--muted': 'quieter text: introductions, annotations and captions',
-    '--title': 'the title, and nothing smaller', '--link': 'section labels, links, buttons and the numbers on a picture',
+    '--bg': 'the page', '--ink': 'text, labels and headings', '--muted': 'quieter text: introductions, annotations and captions',
+    '--title': 'the title, and nothing smaller', '--link': 'links, buttons and the numbers on a picture',
     '--rule': 'the line under the title, list markers and label lines', '--hair': 'thin dividers',
     '--band': 'the band at the foot', '--line': 'borders of buttons and fields', '--panel': 'the ground under code',
     '--good': 'success', '--bad': 'errors', '--mark': 'the ground under marked words',
@@ -322,7 +322,7 @@ document.querySelector('form.row').addEventListener('submit', (event) => event.p
     return tr;
   };
   // The colour as its token, so the sample follows the theme switch.
-  const tone = (path) => ({ h1: 'var(--title)', h2: 'var(--link)', 'p.tag': 'var(--muted)', figcaption: 'var(--muted)', blockquote: 'var(--muted)', '.labels i': 'var(--muted)' })[typeof path === 'string' ? path : path.at(-1)] ?? 'var(--ink)';
+  const tone = (path) => ({ h1: 'var(--title)', 'p.tag': 'var(--muted)', figcaption: 'var(--muted)', blockquote: 'var(--muted)', '.labels i': 'var(--muted)' })[typeof path === 'string' ? path : path.at(-1)] ?? 'var(--ink)';
   document.getElementById('type').append(...PARTS.map(typeRow));
 })();
 
