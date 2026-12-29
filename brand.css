@@ -11,13 +11,17 @@
    override what they need. ~/src/oceanhue mirrors the site, and
    ~/src/oceanhue/brand.css is a symlink to this file, so the same path works
    on the live site and offline. */
+/* The ground under a cut-out photo. It is registered so that it resolves by the
+   page's theme, inside a stage that takes the light colours. */
+@property --paper { syntax: "<color>"; inherits: true; initial-value: #ffffff; }
 :root {
-  --bg: light-dark(#ffffff, #0a0a0a); --ink: light-dark(#333333, #f2f2f2);
-  --muted: light-dark(#707070, #a3a3a3); --title: #cc6633;
-  --link: light-dark(#af5811, #cc6714); --rule: #948979;
-  --hair: light-dark(#cccccc, #262626); --band: #575352;
+  --paper: light-dark(#ffffff, #f1ece6);
+  --bg: light-dark(#ffffff, #211f1d); --ink: light-dark(#333333, #ebe7e2);
+  --muted: light-dark(#707070, #b0aaa4); --title: light-dark(#cc6633, #e08040);
+  --link: light-dark(#af5811, #e08040); --rule: #948979;
+  --hair: light-dark(#cccccc, #3d3936); --band: #575352;
   --line: light-dark(#767676, #8a8a8a);
-  --panel: light-dark(#f5f5f5, #171717); --good: light-dark(#137333, #3fb950);
+  --panel: light-dark(#f5f5f5, #2c2927); --good: light-dark(#137333, #3fb950);
   --bad: light-dark(#b3261e, #f08a80); --mark: light-dark(#fde7d4, #4a2a10);
   --sans: "Lucida Grande", Tahoma, Arial, Helvetica, sans-serif;
   --head: Arial, "Liberation Sans", Helvetica, sans-serif;
@@ -60,9 +64,46 @@ mark { background: var(--mark); color: var(--ink); padding: 0 2px; }
 ul, ol { margin: 4px 0 12px; padding-left: 20px; max-width: 72ch; }
 li { margin-bottom: 4px; }
 li::marker { color: var(--rule); }
-/* A list of pages, each under a picture of itself. A picture is white in both themes. */
-.pages { list-style: none; padding: 0; max-width: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(230px, 100%), 1fr)); gap: 24px; }
-.pages img { display: block; width: 100%; height: 180px; object-fit: contain; background: #fff; padding: 12px; border: 1px solid var(--hair); }
+.scroll { overflow-x: auto; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* A spread opens with its picture: the title and a few captions down the left,
+   a stage on the right, then sections the full width. A thing that carries its
+   own colours, such as a card, a chart or a number, stands on the page. A photo
+   cut out for white stands on paper, in the light colours of either theme. */
+.stage { position: relative; margin: 0 0 40px; container-type: inline-size; }
+.paper { color-scheme: light; --bg: var(--paper); color: var(--ink); background: var(--bg); box-shadow: 0 0 0 12px var(--bg); }
+.paper img { mix-blend-mode: multiply; }
+.spread section { display: block; }
+.spread section > h2 { font-size: 1.2em; margin-bottom: 8px; }
+.spread section > .stage { margin-top: 24px; }
+.captions { display: grid; gap: 8px 36px; grid-template-columns: repeat(auto-fit, minmax(min(160px, 100%), 1fr)); }
+.credits { color: var(--muted); font-size: 13px; max-width: none; }
+
+/* A thing taken apart, in a row: each part stands over the figure it becomes,
+   in <b>, and what the figure means, in <i>. */
+.parts { --part: clamp(64px, 14.5cqi, 150px); list-style: none; margin: 0 auto; padding: 8px 12px 0; max-width: none;
+  width: max-content; display: flex; gap: 0 18px; text-align: center; }
+.parts li { margin: 0; display: grid; grid-template-rows: auto 28px auto auto; justify-items: center; align-content: start; }
+.parts li::before { content: ""; grid-row: 2; width: 1px; height: 20px; align-self: center; background: var(--rule); }
+.parts .part { min-height: calc(var(--part) * 1.5); min-width: var(--part); display: flex; align-items: center; justify-content: center;
+  font: 700 20px/1.2 var(--head); }
+.parts b { font: 400 var(--figure, clamp(44px, 9cqi, 88px))/1 var(--head); color: var(--title); }
+.parts i { max-width: 150px; margin-top: 6px; font-size: 14px; line-height: 1.35; color: var(--muted); }
+
+/* A process, left to right, a numbered step each. */
+.steps { list-style: none; padding: 0; max-width: none; display: grid; gap: 16px 36px;
+  grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); counter-reset: step; }
+.steps li { margin: 0; counter-increment: step; }
+.steps li::before { content: counter(step); display: block; font: 400 32px/1.3 var(--head); color: var(--title); }
+
+/* A picture with its points beside it. */
+.beside { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); gap: 24px 48px; align-items: center; padding-top: 20px; }
+.beside > .stage { margin: 0; }
+
+/* A list of pages, each under a picture of itself. A picture stands on paper. */
+.pages { list-style: none; padding: 0; max-width: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(var(--least, 230px), 100%), 1fr)); gap: 24px; }
+.pages img { display: block; width: 100%; height: var(--tall, 180px); object-fit: contain; background: var(--paper); padding: 12px; border: 1px solid var(--hair); }
 .pages :is(h2, h3) { font-family: var(--head); font-size: 16px; margin: 10px 0 4px; }
 code, pre { font-family: var(--mono); font-size: 13px; background: var(--panel); border-radius: 3px; }
 code { padding: 1px 5px; }
@@ -77,6 +118,12 @@ button[type="submit"] { color: var(--bg); background: var(--link); border-color:
 button[type="submit"]:hover { text-decoration: underline; }
 button:disabled, button[aria-disabled="true"] { color: var(--muted); background: var(--bg); border-color: var(--line); cursor: progress; }
 
+input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"]), select, textarea {
+  font: inherit; color: var(--ink); background: var(--bg); min-height: 44px; padding: 8px 12px;
+  border: 1px solid var(--line); border-radius: 3px; }
+input:is([type="checkbox"], [type="radio"], [type="range"]) { accent-color: var(--link); }
+summary { cursor: pointer; color: var(--link); min-height: 44px; padding: 10px 0; }
+
 .theme-switch { position: absolute; z-index: 1; top: 8px; right: max(12px, env(safe-area-inset-right, 0px));
   font: 13px/1 var(--sans); color: var(--link); background: var(--bg); border: 1px solid var(--hair);
   border-radius: 14px; padding: 6px 10px; min-height: 28px; cursor: pointer; }
@@ -86,6 +133,24 @@ footer { margin-top: 20px; }
 footer .line { text-align: right; color: var(--muted); font-size: 13px; padding: 0 0 6px; }
 footer .band { height: 14px; background: var(--band); }
 
-@media (max-width: 640px) { section { grid-template-columns: 1fr; } section > h2 { margin-bottom: 8px; } }
+@media print, (min-width: 1100px) {
+  .spread { max-width: 1400px; padding: 56px 28px 0; display: grid; gap: 0 36px;
+    grid-template-columns: 24% minmax(0, 1fr); grid-template-rows: auto 1fr; }
+  .spread main { display: contents; }
+  .spread header { align-self: start; }
+  .spread main > * { grid-column: 1 / -1; }
+  .spread main > .stage { grid-column: 2; grid-row: 1 / 3; align-self: start; }
+  .spread main > .support { grid-column: 1; grid-row: 2; align-self: end; }
+  .spread > footer { grid-column: 1 / -1; }
+  .support section { margin-bottom: 24px; }
+}
+@media (max-width: 860px) { .beside { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) {
+  section { grid-template-columns: 1fr; }
+  section > h2 { margin-bottom: 8px; }
+  .parts { --part: 47px; gap: 0 8px; padding-inline: 0; }
+  .parts .part { font-size: 14px; }
+  .parts i { font-size: 12px; max-width: 54px; }
+}
 @media print { .theme-switch { display: none; } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

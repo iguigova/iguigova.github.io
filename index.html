@@ -8,9 +8,14 @@
 <link rel="stylesheet" href="brand.css">
 <script src="brand.js"></script>
 <script src="analytics.js"></script>
+<style>
+.feature { text-align: center; }
+.feature img { display: block; width: 100%; height: auto; background: var(--paper); padding: 3%; }
+.feature p { margin-inline: auto; }
+</style>
 </head>
 <body>
-<div class="wrap">
+<div class="wrap spread">
   <header>
     <div>
       <h1>Ilka Guigova</h1>
@@ -19,91 +24,20 @@
   </header>
 
   <main>
-    <section>
-      <h2>About</h2>
-      <div>
-        <p>Software I&#x27;ve built and keep up, each with a page or a repo you can try.</p>
-      </div>
+    <section class="stage feature" aria-labelledby="start">
+      <h2 class="sr" id="start">One to start with</h2>
+      <a href="/poker/" tabindex="-1" aria-hidden="true"><img src="pictures/poker.webp" alt=""></a>
+      <h3><a href="/poker/">poker</a></h3>
+      <p>A poker hand of 5 to 7 cards as one whole number, so the best hand is the highest: no sorting and no comparing. Its page deals showdowns and checks all 2,598,960 five-card hands in your browser.</p>
     </section>
 
-    <section>
-      <h2>Showcases</h2>
-      <div>
-        <ul class="pages">
-          <li>
-            <img src="pictures/stitchback.webp" alt="">
-            <h3><a href="/stitchback/">stitchback</a></h3>
-            <p>Offline-first for the REST API you already have: a field-level three-way merge in the browser, with no backend changes.</p>
-          </li>
-          <li>
-            <img src="pictures/fieldmap.webp" alt="">
-            <h3><a href="/fieldmap/">fieldmap</a></h3>
-            <p>Maps of research fields, each built from the field's own papers: load a reference library and see which subfields it has never touched.</p>
-          </li>
-          <li>
-            <img src="pictures/newton3.webp" alt="">
-            <h3><a href="/newton3/">newton3</a></h3>
-            <p>Who gets a shared space, decided by a behaviour score anyone can check: every point explained, and the real Python engine running in the page.</p>
-          </li>
-          <li>
-            <img src="pictures/macha.webp" alt="">
-            <h3><a href="/macha/">macha</a></h3>
-            <p>Job applications from one profile of facts, run through Claude Code: nothing is made up, the profile learns from every application, and no application is sent without two yeses.</p>
-          </li>
-          <li>
-            <img src="pictures/dotclaude.webp" alt="">
-            <h3><a href="/dotclaude/">dotclaude</a></h3>
-            <p>My Claude Code setup: small programs that hold an AI assistant to the rules it forgets in a long session. You can try one of them on its page.</p>
-          </li>
-          <li>
-            <img src="pictures/boca.webp" alt="">
-            <h3><a href="/boca/">boca</a></h3>
-            <p>Comments on any web page, in a Chrome side panel, carried by public Nostr relays: no server and no account.</p>
-          </li>
-          <li>
-            <img src="pictures/lollipop.webp" alt="">
-            <h3><a href="/lollipop/">lollipop</a></h3>
-            <p>Feature requests on any product, by its web address: back what others asked, point to a product that has it, or offer to build it. Carried by boca's relays, so a request shows in boca too.</p>
-          </li>
-          <li>
-            <img src="pictures/fiff.webp" alt="">
-            <h3><a href="/fiff/">fiff</a></h3>
-            <p>A text diff that reads only as far as it must, ported from my C# competition entry with its bugs fixed. Its page runs it in the browser and checks every answer it gives.</p>
-          </li>
-          <li>
-            <img src="pictures/poker.webp" alt="">
-            <h3><a href="/poker/">poker</a></h3>
-            <p>A poker hand of 5 to 7 cards as one whole number, so the best hand is the highest: no sorting and no comparing. Its page deals showdowns and checks all 2,598,960 five-card hands in your browser.</p>
-          </li>
-          <li>
-            <img src="pictures/godspeed.webp" alt="">
-            <h3><a href="/godspeed/">godspeed</a></h3>
-            <p>The wind for the next 24 hours anywhere in Canada or the US, read from both national weather services into one table. It is Clojure your browser runs, with no build step.</p>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <section>
-      <h2>Code</h2>
-      <div>
-        <h3><a href="https://github.com/iguigova/ratelimiter">ratelimiter</a></h3>
-        <p>A thread-safe, in-memory sliding-window rate limiter for Go.</p>
-        <h3><a href="https://github.com/iguigova/oauth2-pkce">oauth2-pkce</a></h3>
-        <p>Sign in with Google done by hand in Clojure: the authorization code flow with PKCE and a state check, tested end to end against a fake provider that refuses a forged state, a replayed callback and a stolen code.</p>
-      </div>
-    </section>
-
-    <section>
-      <h2>Picture pages</h2>
-      <div>
-        <p><a href="dks/">One thing explained on each page</a>, mostly by its picture.</p>
-      </div>
-    </section>
-
-    <section>
-      <h2>Elsewhere</h2>
-      <div>
+    <div class="support">
+      <section>
+        <h2>About</h2>
+        <p>Software I’ve built and keep up, each with a page or a repo you can try.</p>
+      </section>
+      <section>
+        <h2>Elsewhere</h2>
         <ul>
           <li><a href="https://github.com/iguigova">GitHub</a></li>
           <li><a href="https://www.linkedin.com/in/iguigova/">LinkedIn</a></li>
@@ -111,6 +45,72 @@
           <li><a href="https://urgh2.weebly.com/">Urgh! A Literary War</a>: haiku and literary excerpts in English and Bulgarian</li>
           <li><a href="https://oceanhue.blogspot.com/">Urgh! A Media War</a>: quotes and visual art</li>
         </ul>
+      </section>
+    </div>
+
+    <section>
+      <h2>Showcases</h2>
+      <ul class="pages" style="--least:360px; --tall:250px">
+        <li>
+          <img src="pictures/stitchback.webp" alt="">
+          <h3><a href="/stitchback/">stitchback</a></h3>
+          <p>Offline-first for the REST API you already have: a field-level three-way merge in the browser, with no backend changes.</p>
+        </li>
+        <li>
+          <img src="pictures/fieldmap.webp" alt="">
+          <h3><a href="/fieldmap/">fieldmap</a></h3>
+          <p>Maps of research fields, each built from the field's own papers: load a reference library and see which subfields it has never touched.</p>
+        </li>
+        <li>
+          <img src="pictures/newton3.webp" alt="">
+          <h3><a href="/newton3/">newton3</a></h3>
+          <p>Who gets a shared space, decided by a behaviour score anyone can check: every point explained, and the real Python engine running in the page.</p>
+        </li>
+        <li>
+          <img src="pictures/macha.webp" alt="">
+          <h3><a href="/macha/">macha</a></h3>
+          <p>Job applications from one profile of facts, run through Claude Code: nothing is made up, the profile learns from every application, and no application is sent without two yeses.</p>
+        </li>
+        <li>
+          <img src="pictures/dotclaude.webp" alt="">
+          <h3><a href="/dotclaude/">dotclaude</a></h3>
+          <p>My Claude Code setup: small programs that hold an AI assistant to the rules it forgets in a long session. You can try one of them on its page.</p>
+        </li>
+        <li>
+          <img src="pictures/boca.webp" alt="">
+          <h3><a href="/boca/">boca</a></h3>
+          <p>Comments on any web page, in a Chrome side panel, carried by public Nostr relays: no server and no account.</p>
+        </li>
+        <li>
+          <img src="pictures/lollipop.webp" alt="">
+          <h3><a href="/lollipop/">lollipop</a></h3>
+          <p>Feature requests on any product, by its web address: back what others asked, point to a product that has it, or offer to build it. Carried by boca's relays, so a request shows in boca too.</p>
+        </li>
+        <li>
+          <img src="pictures/fiff.webp" alt="">
+          <h3><a href="/fiff/">fiff</a></h3>
+          <p>A text diff that reads only as far as it must, ported from my C# competition entry with its bugs fixed. Its page runs it in the browser and checks every answer it gives.</p>
+        </li>
+        <li>
+          <img src="pictures/godspeed.webp" alt="">
+          <h3><a href="/godspeed/">godspeed</a></h3>
+          <p>The wind for the next 24 hours anywhere in Canada or the US, read from both national weather services into one table. It is Clojure your browser runs, with no build step.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Picture pages</h2>
+      <p><a href="dks/">One thing explained on each page</a>, mostly by its picture.</p>
+    </section>
+
+    <section>
+      <h2>Code</h2>
+      <div class="captions">
+        <div><h3><a href="https://github.com/iguigova/ratelimiter">ratelimiter</a></h3>
+        <p>A thread-safe, in-memory sliding-window rate limiter for Go.</p></div>
+        <div><h3><a href="https://github.com/iguigova/oauth2-pkce">oauth2-pkce</a></h3>
+        <p>Sign in with Google done by hand in Clojure: the authorization code flow with PKCE and a state check, tested end to end against a fake provider that refuses a forged state, a replayed callback and a stolen code.</p></div>
       </div>
     </section>
   </main>

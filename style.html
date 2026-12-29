@@ -43,7 +43,7 @@ th { font-weight: 400; color: var(--muted); font-size: 13px; }
   </header>
 
   <main>
-    <figure class="stage" style="--ratio:1.5" aria-label="One of my pages, with the parts of the style labelled round it">
+    <figure class="stage paper" style="--ratio:1.5" aria-label="One of my pages, with the parts of the style labelled round it">
       <div class="object" style="--x:20%; --y:21%; --w:60%"><div class="page cut" inert><iframe src="dks/dk-books/index.html" title="Why DK books look the way they do"></iframe></div></div>
       <!-- data-at: the part each label names, in % of the stage. data-part finds that part in the live page
            and corrects data-at, since text wraps differently from one device's fonts to another's. -->
@@ -82,7 +82,7 @@ th { font-weight: 400; color: var(--muted); font-size: 13px; }
       <div class="captions">
         <div><h3>One page, one idea</h3><p>A title and a short introduction open it, and it makes sense by itself. A bigger subject takes more pages.</p></div>
         <div><h3>The picture comes first</h3><p>I choose the picture before I write anything, and the words cover what it can’t show.</p></div>
-        <div><h3>Things look real</h3><p>The picture is of the actual thing, on white, with a soft shadow. When the inside matters, it’s shown taken apart, cut open or close up.</p></div>
+        <div><h3>Things look real</h3><p>The picture is of the actual thing, with a soft shadow, on a plain ground. When the inside matters, it’s shown taken apart, cut open or close up.</p></div>
         <div><h3>Several ways in</h3><p>People start wherever something catches their eye, so the parts can be read in any order.</p></div>
         <div><h3>Design, not decoration</h3><p>The subject decides the layout. A process runs left to right, and a comparison sits side by side at one scale.</p></div>
       </div>
@@ -128,10 +128,52 @@ th { font-weight: 400; color: var(--muted); font-size: 13px; }
         <div><h3>List</h3><ul><li>one item</li><li>another item</li></ul></div>
         <div><h3>Pages with pictures</h3><ul class="pages"><li><img src="pictures/poker.webp" alt=""><h3><a href="/poker/">poker</a></h3><p>what it does, in a sentence</p></li></ul></div>
       </div>
+      <h3>A thing taken apart</h3>
+      <p>Each part stands over the figure it becomes, with a few words on what the figure means. <a href="/poker/">poker</a> opens with one.</p>
+      <div class="stage scroll" tabindex="0" role="region" aria-label="A hand of cards taken apart">
+        <ol class="parts">
+          <li><span class="part">One pair</span><b>1</b><i>kind of hand</i></li>
+          <li><span class="part"><img src="/poker/demo/cards/8H.webp" alt="8 of hearts" width="100"><img src="/poker/demo/cards/8C.webp" alt="8 of clubs" width="100"></span><b>8</b><i>two of them</i></li>
+          <li><span class="part"><img src="/poker/demo/cards/5H.webp" alt="5 of hearts" width="100"></span><b>5</b><i>breaks a tie</i></li>
+        </ol>
+      </div>
+      <h3>A process</h3>
+      <ol class="steps">
+        <li><h3>Find the picture</h3><p>The thing itself, working if it can.</p></li>
+        <li><h3>Label its parts</h3><p>A word or two each, beside the part.</p></li>
+        <li><h3>Write what’s left</h3><p>Only what the picture can’t show.</p></li>
+      </ol>
+      <h3>How a page is laid out</h3>
+      <p>Every page opens with its picture: the title and a caption or two on the left, and the project itself, running, on the right. How it works, how to get it and what it doesn’t do come after.</p>
+      <div class="scroll"><table>
+        <thead><tr><th scope="col">Class</th><th scope="col">What it makes</th></tr></thead>
+        <tbody>
+          <tr><td><code>spread</code></td><td>the page: title and captions down the left, the picture on the right, then sections the full width</td></tr>
+          <tr><td><code>stage</code></td><td>the place of the picture, on the page itself</td></tr>
+          <tr><td><code>paper</code></td><td>added to a stage whose picture is a cut-out photo: white, and a warm off-white in the dark theme</td></tr>
+          <tr><td><code>support</code></td><td>the one or two captions under the title</td></tr>
+          <tr><td><code>parts</code></td><td>a thing taken apart, in a row</td></tr>
+          <tr><td><code>steps</code></td><td>a process, left to right, a number over each step</td></tr>
+          <tr><td><code>beside</code></td><td>a picture with its points beside it</td></tr>
+          <tr><td><code>captions</code></td><td>short points in columns</td></tr>
+          <tr><td><code>pages</code></td><td>a list of pages, each under its picture</td></tr>
+        </tbody>
+      </table></div>
       <h3>To use it</h3>
 <pre><code>&lt;link rel="stylesheet" href="../brand.css"&gt;
-&lt;script src="../brand.js"&gt;&lt;/script&gt;</code></pre>
-      <p>The second line adds the theme switch.</p>
+&lt;script src="../brand.js"&gt;&lt;/script&gt;
+
+&lt;div class="wrap spread"&gt;
+  &lt;header&gt;&lt;div&gt;&lt;h1&gt;name&lt;/h1&gt;&lt;p class="tag"&gt;one sentence&lt;/p&gt;&lt;/div&gt;&lt;/header&gt;
+  &lt;main&gt;
+    &lt;section class="stage"&gt;the picture&lt;/section&gt;
+    &lt;div class="support"&gt;&lt;section&gt;&lt;h2&gt;label&lt;/h2&gt;&lt;p&gt;caption&lt;/p&gt;&lt;/section&gt;&lt;/div&gt;
+    &lt;section&gt;&lt;h2&gt;label&lt;/h2&gt;&lt;ol class="steps"&gt;…&lt;/ol&gt;&lt;/section&gt;
+    &lt;section&gt;&lt;h2&gt;label&lt;/h2&gt;&lt;div class="captions"&gt;…&lt;/div&gt;&lt;/section&gt;
+  &lt;/main&gt;
+  &lt;footer&gt;&lt;div class="line"&gt;links&lt;/div&gt;&lt;div class="band"&gt;&lt;/div&gt;&lt;/footer&gt;
+&lt;/div&gt;</code></pre>
+      <p>The second line adds the theme switch. Labels joined to a picture by lines also need <a href="dks/picture.css"><code>dks/picture.css</code></a> and <code>dks/picture.js</code>, as <a href="/boca/">boca</a> loads them.</p>
     </section>
 
     <section>
@@ -168,7 +210,7 @@ th { font-weight: 400; color: var(--muted); font-size: 13px; }
 
     <section>
       <h2>On paper</h2>
-      <p>My resume and cover letter are private, so here is their shape. They add only a page size and smaller type, and print in the light theme.</p>
+      <p>My resume and cover letter are private, so here is their shape. They take the same type, colours and rules, at a page size. They have no picture, since there the words are the content.</p>
       <div class="pair">
         <figure><figcaption>Resume</figcaption>
           <div class="sample">
@@ -205,7 +247,7 @@ document.querySelector('form.row').addEventListener('submit', (event) => event.p
   const root = document.documentElement;
   const sheet = [...document.styleSheets].find(s => s.href && s.href.endsWith('/brand.css'));
   const USES = {
-    '--bg': 'the page', '--ink': 'text, labels and headings', '--muted': 'quieter text: introductions, annotations and captions',
+    '--bg': 'the page', '--paper': 'the ground under a cut-out photo', '--ink': 'text, labels and headings', '--muted': 'quieter text: introductions, annotations and captions',
     '--title': 'the title, and nothing smaller', '--link': 'links, buttons and the numbers on a picture',
     '--rule': 'the line under the title, list markers and label lines', '--hair': 'thin dividers',
     '--band': 'the band at the foot', '--line': 'borders of buttons and fields', '--panel': 'the ground under code',
@@ -220,8 +262,8 @@ document.querySelector('form.row').addEventListener('submit', (event) => event.p
     ['Quote', ['blockquote'], 'someone’s own words'],
     ['Label', '.labels b', 'beside a picture, joined to a part'],
     ['Annotation', '.labels i', 'under a label'],
-    ['Section label', ['section', 'h2'], 'beside each section'],
-    ['Section label on a picture page', ['div.spread', 'section', 'h2'], 'over each section, where it leads the words under it'],
+    ['Section label', ['div.spread', 'section', 'h2'], 'over each section'],
+    ['Section label on paper', ['section', 'h2'], 'beside each section of a resume, and in a side panel'],
     ['Small print', ['figcaption'], 'under a figure, and in the footer'],
     ['Code', ['code'], 'commands, names and values'],
   ];

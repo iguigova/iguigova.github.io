@@ -8,12 +8,13 @@ look every one of those pages shares.
   code without a page of its own, and the links. The profile README and
   the profile facts link to it and list nothing themselves, so a project
   joins by one edit here.
-- `pictures/` holds one still picture per showcase, `<repo>.webp`, taken
-  from the project's own page in the light theme (boca's from its side
-  panel, lollipop's its logo). A change that makes a project look different
+- `pictures/` holds one still picture per showcase, `<repo>.webp`, a close-up
+  of the picture its own page opens with, in the light theme, on a
+  transparent ground (boca's from its side panel, lollipop's its logo). A change that makes a project look different
   retakes its picture.
 - `brand.css` is the base style of every page and document: the colour
-  tokens, both themes and the base layout. A project loads it by a
+  tokens, both themes, the base layout, and the parts a page is laid out
+  with, which `style.html` shows. A project loads it by a
   relative path to the site root, and its own rules override what they
   need. A project colour that differs by theme is
   `light-dark(light, dark)`, so it follows the theme `brand.css` sets.
@@ -28,8 +29,8 @@ look every one of those pages shares.
 - [`dks/`](https://iguigova.github.io/dks/) holds the picture pages: one
   folder a page, each explaining one thing around a photograph, with a
   button that prints it or saves it as a PDF. They take `brand.css` as every
-  page does; `dks/picture.css` adds the spread, the labelled picture and the
-  print layout, and `dks/picture.js` draws the lines from the labels.
+  page does; `dks/picture.css` adds the labelled picture and the print
+  layout, and `dks/picture.js` draws the lines from the labels.
   `dks/index.html` lists them, and the `dk` skill in `~/.claude` makes them.
 - `dotclaude-card.png` is what a shared link to dotclaude's page or its map
   shows. It is here because dotclaude's export refuses binary files.

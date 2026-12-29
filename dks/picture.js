@@ -72,7 +72,7 @@
     labels.forEach(addPin([...stage.querySelectorAll('.object')].map(placed(ratio))));
   };
 
-  document.querySelectorAll('.stage').forEach((stage) => {
+  document.querySelectorAll('.stage:has(> .labels)').forEach((stage) => {
     const labels = [...stage.querySelectorAll('.labels li')];
     addLeaders(stage, labels);
     addEventListener('load', () => addPins(stage, labels));
