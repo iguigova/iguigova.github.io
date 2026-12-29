@@ -77,5 +77,5 @@
     addLeaders(stage, labels);
     addEventListener('load', () => addPins(stage, labels));
   });
-  document.querySelector('.print').addEventListener('click', () => print());
+  document.querySelector('.print')?.addEventListener('click', () => print());
 }

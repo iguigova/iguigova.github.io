@@ -29,11 +29,12 @@ look every one of those pages shares.
   `dks/index.html` lists them, and the `dk` skill in `~/.claude` makes them.
 - `dotclaude-card.png` is what a shared link to dotclaude's page or its map
   shows. It is here because dotclaude's export refuses binary files.
-- [`style.html`](https://iguigova.github.io/style.html) shows `brand.css`
-  with itself: every colour in both themes and its contrast, read from the
-  stylesheet as the page opens, then the fonts, the type, and the hub,
-  stitchback, fieldmap, newton3, dotclaude and boca as live frames that
-  take the theme the switch chooses. The home page's footer links to it.
+- [`style.html`](https://iguigova.github.io/style.html) is the one statement
+  of the style: a live page with its parts labelled, how a page explains
+  after Dorling Kindersley's books, then the type, the colours with their
+  contrast in both themes, the parts, and the pages in use. Sizes and
+  colours are read from `brand.css` as it opens. The `dk` skill reads its
+  method there. The home page's footer links to it.
 
 ## Maintaining
 

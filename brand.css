@@ -1,7 +1,8 @@
 /* The base style of every page and document I make: grey text on white, an
-   orange title and links, a taupe rule under the header, hairline dividers,
-   outlined buttons, a dark footer band and a green for success, in a light and
-   a dark theme.
+   orange title, headings, links and buttons, a taupe rule under the header,
+   hairline dividers, a dark footer band, a green for success only, a red for
+   errors and a highlight, in a light and a dark theme. style.html shows it all and
+   says how a page explains.
    Its text passes WCAG AA in both. A colour that differs by theme is
    light-dark(light, dark): the system picks the theme, and data-theme="light"
    or "dark" on the root overrides it. brand.js beside this file sets it from
@@ -17,6 +18,7 @@
   --hair: light-dark(#cccccc, #262626); --band: #575352;
   --line: light-dark(#767676, #8a8a8a);
   --panel: light-dark(#f5f5f5, #171717); --good: light-dark(#137333, #3fb950);
+  --bad: light-dark(#b3261e, #f08a80); --mark: light-dark(#fde7d4, #4a2a10);
   --sans: "Lucida Grande", Tahoma, Arial, Helvetica, sans-serif;
   --head: Arial, "Liberation Sans", Helvetica, sans-serif;
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
@@ -45,6 +47,12 @@ section > div { min-width: 0; }
 h3 { font-family: var(--head); font-size: 16px; margin: 18px 0 4px; }
 h3:first-child { margin-top: 0; }
 p { margin: 0 0 10px; max-width: 70ch; }
+.lead { font-size: 17px; max-width: 64ch; }
+blockquote { margin: 14px 0 0; padding: 2px 0 2px 14px; border-left: 4px solid var(--rule); color: var(--muted); font-style: italic; }
+figure { margin: 0; }
+figcaption, caption { color: var(--muted); text-align: left; }
+figcaption { font-size: 13px; margin-top: 6px; }
+mark { background: var(--mark); color: var(--ink); padding: 0 2px; }
 ul, ol { margin: 4px 0 12px; padding-left: 20px; max-width: 72ch; }
 li { margin-bottom: 4px; }
 li::marker { color: var(--rule); }
@@ -55,7 +63,9 @@ pre { padding: 10px 12px; overflow-x: auto; }
 button { font: inherit; color: var(--link); background: var(--bg); min-height: 44px; padding: 0 12px;
   border: 1px solid var(--line); border-radius: 3px; cursor: pointer; }
 button:hover { border-color: var(--link); }
-button:disabled { color: var(--muted); cursor: progress; }
+button[type="submit"] { color: var(--bg); background: var(--link); border-color: var(--link); }
+button[type="submit"]:hover { text-decoration: underline; }
+button:disabled, button[aria-disabled="true"] { color: var(--muted); background: var(--bg); border-color: var(--line); cursor: progress; }
 
 .theme-switch { position: absolute; z-index: 1; top: 8px; right: max(12px, env(safe-area-inset-right, 0px));
   font: 13px/1 var(--sans); color: var(--link); background: var(--bg); border: 1px solid var(--hair);
