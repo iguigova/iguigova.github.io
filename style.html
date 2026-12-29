@@ -30,6 +30,25 @@ th { font-weight: 400; color: var(--muted); font-size: 13px; }
 .sample .label { font: 400 13px var(--head); border-bottom: 1px solid var(--hair); }
 .row { display: flex; gap: 8px; margin-bottom: 10px; }
 .sample .row { display: flex; justify-content: space-between; gap: 8px; }
+.gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr)); gap: 36px 56px; }
+.gallery > div { border-top: 1px solid var(--hair); padding-top: 12px; }
+.gallery > :first-child { border-top: 0; padding-top: 0; }
+.gallery + p { margin-top: 28px; }
+.gallery .wide { grid-column: 1 / -1; }
+.gallery > div > h3:first-child { font-size: 20px; font-weight: 400; margin-bottom: 14px; }
+.gallery > div > p:last-child { margin-top: 14px; }
+.gallery .closeup { max-width: 340px; }
+.gallery .specimens { gap: 16px; }
+.gallery .parts img { width: min(100px, var(--part)); height: auto; }
+@media print { .gallery > div { break-inside: avoid; } }
+.gallery .compare > * { padding-inline: 14px; }
+.gallery text { fill: currentColor; font: 700 13px var(--head); }
+.gallery .lead { stroke: var(--rule); }
+.gallery .words { stroke: var(--line); stroke-width: 2; }
+.swatch { background: var(--bg); color: var(--ink); border: 1px solid var(--line); padding: 14px; }
+.swatch b { font: 400 28px/1.05 var(--head); color: var(--title); }
+.swatch p { margin: 6px 0 0; }
+.keyed { display: grid; grid-template-columns: 150px 1fr; gap: 24px; align-items: center; margin: 12px; }
 .sample .when { color: var(--muted); font-size: 13px; }
 </style>
 </head>
@@ -86,6 +105,15 @@ th { font-weight: 400; color: var(--muted); font-size: 13px; }
         <div><h3>Several ways in</h3><p>People start wherever something catches their eye, so the parts can be read in any order.</p></div>
         <div><h3>Design, not decoration</h3><p>The subject decides the layout. A process runs left to right, and a comparison sits side by side at one scale.</p></div>
       </div>
+      <h3>Habits</h3>
+      <ul>
+        <li>Start from what the reader wants to know, then pick the part that answers it.</li>
+        <li>Use a picture, a comparison or a sequence wherever one fits, and a row of captions only when none does.</li>
+        <li>One thing is large, a few are middle-sized, and the rest are small.</li>
+        <li>The picture is never empty. While it loads, its parts are already in place.</li>
+        <li>What people need to know to use the thing sits in one box, near the end.</li>
+        <li>Keep the look simple, with few colours and sizes, and use as many kinds of part as the questions need. That’s usually three to five on a page.</li>
+      </ul>
       <h3>Words come in layers</h3>
       <p>They are usually read in this order. Each makes sense without the others, and is as short as the picture allows.</p>
       <div class="scroll"><table>
@@ -97,6 +125,100 @@ th { font-weight: 400; color: var(--muted); font-size: 13px; }
           <tr><td>Introduction</td><td>says why the subject matters</td><td>a sentence or two under the title</td></tr>
         </tbody>
       </table></div>
+    </section>
+
+    <section class="ground" id="choosing">
+      <h2>Choosing a part</h2>
+      <p>Each part answers one kind of question. This helps to find the right one, and all of them are below.</p>
+      <ol class="tree">
+        <li><p>Is it one thing, with parts?</p><b>Label it, number it, take it apart or go closer.</b></li>
+        <li><p>Does it happen in order?</p><b>Use steps, or a path when time matters.</b></li>
+        <li><p>Is it a choice or a difference?</p><b>Use a tree for a choice and a comparison for a difference.</b></li>
+        <li><p>Is it a set or an amount?</p><b>Use specimens for a set and figures for an amount.</b></li>
+        <li><b>Then a short caption is enough.</b></li>
+      </ol>
+    </section>
+
+    <section aria-labelledby="gallery">
+      <h2 id="gallery">The parts</h2>
+      <div class="gallery">
+        <div class="wide">
+          <h3>What is it made of?</h3>
+          <div class="scroll" tabindex="0" role="region" aria-label="A hand of cards taken apart">
+            <ol class="parts">
+              <li><span class="part">One pair</span><b>1</b><i>kind of hand</i></li>
+              <li><span class="part"><img src="/poker/demo/cards/8H.webp" alt="8 of hearts" width="100"><img src="/poker/demo/cards/8C.webp" alt="8 of clubs" width="100"></span><b>8</b><i>two of them</i></li>
+              <li><span class="part"><img src="/poker/demo/cards/5H.webp" alt="5 of hearts" width="100"></span><b>5</b><i>breaks a tie</i></li>
+            </ol>
+          </div>
+          <p><code>parts</code> takes a thing apart in a row. Each part stands over the figure it becomes. <a href="/poker/">poker</a> opens with one.</p>
+        </div>
+        <div class="wide">
+          <h3>How does it happen?</h3>
+          <ol class="steps">
+            <li><figure><svg viewBox="0 0 200 100" preserveAspectRatio="xMinYMax" aria-hidden="true"><image href="dks/dk-books/apple.webp" width="98" height="98" x="0" y="2"/></svg></figure><h3>Find the picture</h3><p>The thing itself, working if it can.</p></li>
+            <li><figure><svg viewBox="0 0 200 100" preserveAspectRatio="xMinYMax" aria-hidden="true"><image href="dks/dk-books/apple.webp" width="98" height="98" x="0" y="2"/><path class="lead" d="M88 6H112M72 52H112"/><text x="116" y="10">stalk</text><text x="116" y="56">skin</text></svg></figure><h3>Label its parts</h3><p>A word or two each, beside the part.</p></li>
+            <li><figure><svg viewBox="0 0 200 100" preserveAspectRatio="xMinYMax" aria-hidden="true"><image href="dks/dk-books/apple.webp" width="98" height="98" x="0" y="2"/><path class="lead" d="M88 6H112M72 52H112"/><text x="116" y="10">stalk</text><text x="116" y="56">skin</text><path class="words" d="M116 66H190M116 74H176"/></svg></figure><h3>Write what’s left</h3><p>Only what the picture can’t show.</p></li>
+          </ol>
+          <p><code>steps</code> gives each step a picture and a number. When there’s nothing to show for a step, join it to the one before.</p>
+        </div>
+        <div class="wide">
+          <h3>What follows what?</h3>
+          <ol class="path">
+            <li><figure><img src="dks/dk-books/day-1.webp" alt="A plain green chrysalis" width="150"></figure><div><b>Day 1</b></div></li>
+            <li><figure><img src="dks/dk-books/day-6.webp" alt="The chrysalis, still green" width="150"></figure><div><b>Day 6</b></div></li>
+            <li><figure><img src="dks/dk-books/day-12.webp" alt="The chrysalis, darkening" width="150"></figure><div><b>Day 12</b></div></li>
+            <li><figure><img src="dks/dk-books/day-13.webp" alt="The wings showing through" width="150"></figure><div><b>Day 13</b></div></li>
+            <li><figure><img src="dks/dk-books/empty.webp" alt="The empty case" width="150"></figure><div><b>Empty</b></div></li>
+          </ol>
+          <p><code>path</code> puts moments along one line. With <code>loop</code> added, the end joins the start.</p>
+        </div>
+        <div>
+          <h3>What’s different?</h3>
+          <div class="compare" style="--least:150px">
+            <div><h4>Light</h4><div class="swatch" style="color-scheme:light"><b>Title</b><p>Text and <a href="#gallery">a link</a></p></div></div>
+            <div><h4>Dark</h4><div class="swatch" style="color-scheme:dark"><b>Title</b><p>Text and <a href="#gallery">a link</a></p></div></div>
+          </div>
+          <p><code>compare</code> draws two or three states alike, at one scale, so only the difference shows.</p>
+        </div>
+        <div>
+          <h3>What’s in that small part?</h3>
+          <div class="closeup" style="--at:12; --down:13; --ring:24">
+            <div class="whole"><img src="/poker/demo/cards/8H.webp" alt="8 of hearts"></div>
+            <div class="lens"><img src="/poker/demo/cards/8H.webp" alt="Its corner, enlarged: an 8 over a heart"></div>
+          </div>
+          <p><code>closeup</code> rings one detail and shows it large. The rank and the suit are all a player has to see.</p>
+        </div>
+        <div>
+          <h3>Which part is which?</h3>
+          <div class="keyed">
+            <div class="spotted paper"><img src="dks/picture-page/rolleiflex.webp" alt="A twin-lens camera"><span class="spot" style="--at:51; --down:34" aria-hidden="true">1</span><span class="spot" style="--at:51; --down:67" aria-hidden="true">2</span></div>
+            <ol class="key"><li>The viewing lens is for looking.</li><li>The taking lens makes the picture.</li></ol>
+          </div>
+          <p><code>spotted</code> and <code>key</code> number a picture when labels don’t fit beside it.</p>
+        </div>
+        <div>
+          <h3>What kinds are there?</h3>
+          <ul class="specimens" style="--least:80px">
+            <li><img src="/poker/demo/cards/AS.webp" alt="" width="80"><b>Spades</b></li>
+            <li><img src="/poker/demo/cards/AH.webp" alt="" width="80"><b>Hearts</b></li>
+            <li><img src="/poker/demo/cards/AD.webp" alt="" width="80"><b>Diamonds</b></li>
+            <li><img src="/poker/demo/cards/AC.webp" alt="" width="80"><b>Clubs</b></li>
+          </ul>
+          <p><code>specimens</code> shows the same view of each kind, so they’re easy to compare.</p>
+        </div>
+        <div>
+          <h3>How big, how many?</h3>
+          <dl class="figures" id="figures"></dl>
+          <p><code>figures</code> sets a few numbers large. The page counts them itself, as it does here.</p>
+        </div>
+        <div>
+          <h3>What would I ask next?</h3>
+          <div class="aside"><h3>Why is only one colour bright?</h3><p>The eye goes to it first. On my pages that’s the title, and then whatever you can click.</p></div>
+          <p><code>aside</code> sets one question or quote apart. One on a page is plenty.</p>
+        </div>
+      </div>
+      <p>The other three are on this page too. The choices above are a <code>tree</code>, and the tinted band behind them is a <code>ground</code>, which marks where a new job starts. “To use it” below is a <code>facts</code> box.</p>
     </section>
 
     <section>
@@ -119,7 +241,7 @@ th { font-weight: 400; color: var(--muted); font-size: 13px; }
     </section>
 
     <section>
-      <h2>Parts</h2>
+      <h2>Small things</h2>
       <div class="captions">
         <div><h3>Buttons</h3><form class="row"><button type="submit">Send</button> <button type="button">Cancel</button></form><p>The main one is filled in.</p></div>
         <div><h3>Success and error</h3><p><span class="good">✓ Saved</span><br><span class="bad">✗ Not saved</span></p><p>The tick, the cross and the words are there for anyone who can’t tell the colours apart.</p></div>
@@ -128,21 +250,6 @@ th { font-weight: 400; color: var(--muted); font-size: 13px; }
         <div><h3>List</h3><ul><li>one item</li><li>another item</li></ul></div>
         <div><h3>Pages with pictures</h3><ul class="pages"><li><img src="pictures/poker.webp" alt=""><h3><a href="/poker/">poker</a></h3><p>what it does, in a sentence</p></li></ul></div>
       </div>
-      <h3>A thing taken apart</h3>
-      <p>Each part stands over the figure it becomes, with a few words on what the figure means. <a href="/poker/">poker</a> opens with one.</p>
-      <div class="stage scroll" tabindex="0" role="region" aria-label="A hand of cards taken apart">
-        <ol class="parts">
-          <li><span class="part">One pair</span><b>1</b><i>kind of hand</i></li>
-          <li><span class="part"><img src="/poker/demo/cards/8H.webp" alt="8 of hearts" width="100"><img src="/poker/demo/cards/8C.webp" alt="8 of clubs" width="100"></span><b>8</b><i>two of them</i></li>
-          <li><span class="part"><img src="/poker/demo/cards/5H.webp" alt="5 of hearts" width="100"></span><b>5</b><i>breaks a tie</i></li>
-        </ol>
-      </div>
-      <h3>A process</h3>
-      <ol class="steps">
-        <li><h3>Find the picture</h3><p>The thing itself, working if it can.</p></li>
-        <li><h3>Label its parts</h3><p>A word or two each, beside the part.</p></li>
-        <li><h3>Write what’s left</h3><p>Only what the picture can’t show.</p></li>
-      </ol>
       <h3>How a page is laid out</h3>
       <p>Every page opens with its picture: the title and a caption or two on the left, and the project itself, running, on the right. How it works, how to get it and what it doesn’t do come after.</p>
       <div class="scroll"><table>
@@ -152,15 +259,17 @@ th { font-weight: 400; color: var(--muted); font-size: 13px; }
           <tr><td><code>stage</code></td><td>the place of the picture, on the page itself</td></tr>
           <tr><td><code>paper</code></td><td>added to a stage whose picture is a cut-out photo: white, and a warm off-white in the dark theme</td></tr>
           <tr><td><code>support</code></td><td>the one or two captions under the title</td></tr>
-          <tr><td><code>parts</code></td><td>a thing taken apart, in a row</td></tr>
-          <tr><td><code>steps</code></td><td>a process, left to right, a number over each step</td></tr>
           <tr><td><code>beside</code></td><td>a picture with its points beside it</td></tr>
           <tr><td><code>captions</code></td><td>short points in columns</td></tr>
           <tr><td><code>pages</code></td><td>a list of pages, each under its picture</td></tr>
         </tbody>
       </table></div>
-      <h3>To use it</h3>
-<pre><code>&lt;link rel="stylesheet" href="../brand.css"&gt;
+    </section>
+
+    <section>
+      <h2>To use it</h2>
+      <dl class="facts">
+        <dt>Page</dt><dd><pre><code>&lt;link rel="stylesheet" href="../brand.css"&gt;
 &lt;script src="../brand.js"&gt;&lt;/script&gt;
 
 &lt;div class="wrap spread"&gt;
@@ -172,8 +281,11 @@ th { font-weight: 400; color: var(--muted); font-size: 13px; }
     &lt;section&gt;&lt;h2&gt;label&lt;/h2&gt;&lt;div class="captions"&gt;…&lt;/div&gt;&lt;/section&gt;
   &lt;/main&gt;
   &lt;footer&gt;&lt;div class="line"&gt;links&lt;/div&gt;&lt;div class="band"&gt;&lt;/div&gt;&lt;/footer&gt;
-&lt;/div&gt;</code></pre>
-      <p>The second line adds the theme switch. Labels joined to a picture by lines also need <a href="dks/picture.css"><code>dks/picture.css</code></a> and <code>dks/picture.js</code>, as <a href="/boca/">boca</a> loads them.</p>
+&lt;/div&gt;</code></pre></dd>
+        <dt>Theme switch</dt><dd><code>brand.js</code> adds it.</dd>
+        <dt>Label lines</dt><dd>Labels joined to a picture by lines also need <a href="dks/picture.css"><code>dks/picture.css</code></a> and <code>dks/picture.js</code>, as <a href="/boca/">boca</a> loads them.</dd>
+        <dt>Everything else</dt><dd><a href="brand.css"><code>brand.css</code></a> has it, with a comment on each part.</dd>
+      </dl>
     </section>
 
     <section>
@@ -234,6 +346,7 @@ th { font-weight: 400; color: var(--muted); font-size: 13px; }
         </figure>
       </div>
     </section>
+    <p class="credits">Photos: <a href="https://commons.wikimedia.org/wiki/File:Wet_apple_isolated_on_white.jpg">Wet apple isolated on white</a> by robin_24, <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a>; <a href="https://commons.wikimedia.org/wiki/File:Monarch_chrysalis_on_common_milkweed_(day_1)_(50191244108).jpg">Monarch chrysalis</a> by Courtney Celley, U.S. Fish and Wildlife Service, public domain; <a href="https://commons.wikimedia.org/wiki/File:Rolleiflex_Baby_de_face.jpg">Rolleiflex Baby de face</a> by Eusebius, <a href="https://creativecommons.org/licenses/by/3.0">CC BY 3.0</a>. All were cropped, and the apple and the camera had their backgrounds removed. Cards: <a href="/poker/">poker</a>’s.</p>
   </main>
 
   <footer>
@@ -366,6 +479,15 @@ document.querySelector('form.row').addEventListener('submit', (event) => event.p
   // The colour as its token, so the sample follows the theme switch.
   const tone = (path) => ({ h1: 'var(--title)', 'p.tag': 'var(--muted)', figcaption: 'var(--muted)', blockquote: 'var(--muted)', '.labels i': 'var(--muted)' })[typeof path === 'string' ? path : path.at(-1)] ?? 'var(--ink)';
   document.getElementById('type').append(...PARTS.map(typeRow));
+
+  const colours = names.filter((n) => isHex(light[n])).length;
+  const sizes = new Set([...document.querySelectorAll('#type td:first-child span')].map((s) => s.style.fontSize)).size;
+  const figure = ([number, what]) => {
+    const div = document.createElement('div');
+    div.append(Object.assign(document.createElement('dt'), { textContent: what }), Object.assign(document.createElement('dd'), { textContent: number }));
+    return div;
+  };
+  document.getElementById('figures').append(...[[colours, 'colours, each in two themes'], [sizes, 'sizes of type'], [names.length - colours, 'typefaces']].map(figure));
 })();
 
 // The live page in the picture: scaled to its frame, then each label is aimed
