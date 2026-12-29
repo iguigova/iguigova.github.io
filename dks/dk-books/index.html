@@ -21,10 +21,25 @@
 .book .part { left: 3.5%; top: 85%; width: 26%; }
 .book .part::after { content: ""; position: absolute; left: 6cqi; width: 20cqi; top: 1.4cqi; height: 1px; background: #333; border-block: 1px solid #fff; }
 .book .part i { display: block; }
-.book .detail { left: 82%; width: 14.5%; }
+.book .detail { left: 82%; top: 7%; width: 14.5%; }
+.book .detail + .detail { top: 61%; }
 .book .detail b { display: block; }
 .book .detail img { margin-bottom: .6cqi; border-radius: 50%; }
 .object > svg { display: block; width: 100%; height: auto; }
+/* On a phone the book's words stay at a size that can be read, so its picture
+   is smaller, and the pins of the two parts that moved move with them. */
+@media screen and (max-width: 1099px) { @container (max-width: 560px) {
+  .book > * { font-size: max(2.3cqi, 11px); }
+  .book .intro { width: 23%; }
+  .book > img { left: 28%; top: 24%; width: 44%; }
+  .book .part { top: 80%; width: 36%; }
+  .book .part::after { left: 10cqi; }
+  .book .detail { left: 75%; top: 4%; width: 23%; }
+  .book .detail + .detail { top: 53%; }
+  .book .detail img { width: 50%; }
+  .book ~ .pin:nth-of-type(5) { left: 33% !important; top: 64% !important; }
+  .book ~ .pin:nth-of-type(7) { top: 97% !important; }
+} }
 </style>
 </head>
 <body>
@@ -81,8 +96,8 @@
           <p class="intro">This one, <i>Papilio oribazus</i>, was photographed in Madagascar.</p>
           <img class="cut" src="butterfly.webp" alt="A black swallowtail butterfly with bright blue bands, wings spread">
           <p class="part"><b>Tail</b> <i>one on each hindwing</i></p>
-          <div class="detail" style="top:7%"><img src="scales.webp" alt="Close-up of the blue band on the wing"><b>Blue band</b> runs down both pairs of wings.</div>
-          <div class="detail" style="top:61%"><img src="tail.webp" alt="Close-up of the edge of the hindwing"><b>Pale edge</b> on every curve.</div>
+          <div class="detail"><img src="scales.webp" alt="Close-up of the blue band on the wing"><b>Blue band</b> runs down both pairs of wings.</div>
+          <div class="detail"><img src="tail.webp" alt="Close-up of the edge of the hindwing"><b>Pale edge</b> on every curve.</div>
         </div>
         </div>
         <ol class="labels">
@@ -147,7 +162,7 @@
         <div><h3>Several ways in</h3><p>Children are “tough customers”, and put a book down unless something catches them quickly. Every page has more than one place to start.</p></div>
         <div><h3>The author last</h3><p>An editor and a designer work on a book <a href="https://www.shelf-awareness.com/theshelf/2014-06-24/dk_publishing:_better_by_design.html">as equal partners</a>. The author is usually the last to be signed up.</p></div>
         <div><h3>Serif type</h3><p>Kindersley believed it was easier to read, so in 1994 the UK books used nothing else. The house faces were Palatino and Berkeley.</p></div>
-        <div><h3>Few words</h3><p>Short text is easy to translate. Selling one book in <a href="https://www.encyclopedia.com/books/politics-and-business-magazines/dorling-kindersley-holdings-plc">three dozen languages</a> helped pay for pages that often cost over £1,000 each to make.</p></div>
+        <div><h3>Few words</h3><p>Short text is easy to translate, and by the mid-1990s DK’s books were in <a href="https://www.encyclopedia.com/books/politics-and-business-magazines/dorling-kindersley-holdings-plc">three dozen languages</a>. Publishing partners abroad helped keep the price of each book down.</p></div>
       </div>
     </section>
 
@@ -168,7 +183,7 @@
         <li class="below" style="--x:90%; --y:71%; --w:17%" data-at="90 62"><b>2000</b> <i>Pearson buys DK, which was left with millions of unsold Star Wars books</i></li>
         </ol>
       </figure>
-      <p>Rival publishers called the change in children’s reference books “the DK revolution”. DK is now part of Penguin Random House and sells in <a href="https://dk.com/pages/about-dk">63 languages</a>.</p>
+      <p>Six publishers credited “the DK revolution” with changing children’s reference books. DK is now part of Penguin Random House and sells in <a href="https://dk.com/pages/about-dk">63 languages</a>.</p>
     </section>
 
     <section>
