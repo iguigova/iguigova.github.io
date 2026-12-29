@@ -41,7 +41,7 @@
 .stage .labels { grid-column: 1 / -1; }
 
 .spread section { display: block; }
-.spread section > h2 { margin-bottom: 8px; }
+.spread section > h2 { font-size: 1.2em; margin-bottom: 8px; }
 .spread section > .stage { margin-top: 24px; }
 .support img { background: #fff; margin-bottom: 10px; }
 .captions { display: grid; gap: 8px 36px; grid-template-columns: repeat(auto-fit, minmax(min(160px, 100%), 1fr)); }

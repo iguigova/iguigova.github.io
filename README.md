@@ -8,6 +8,10 @@ look every one of those pages shares.
   code without a page of its own, and the links. The profile README and
   the profile facts link to it and list nothing themselves, so a project
   joins by one edit here.
+- `pictures/` holds one still picture per showcase, `<repo>.webp`, taken
+  from the project's own page in the light theme (boca's from its side
+  panel, lollipop's its logo). A change that makes a project look different
+  retakes its picture.
 - `brand.css` is the base style of every page and document: the colour
   tokens, both themes and the base layout. A project loads it by a
   relative path to the site root, and its own rules override what they

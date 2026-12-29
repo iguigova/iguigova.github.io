@@ -126,6 +126,7 @@ th { font-weight: 400; color: var(--muted); font-size: 13px; }
         <div><h3>Highlight</h3><p>The <mark>marked words</mark> are the ones to look at.</p></div>
         <div><h3>Code</h3><p>A name such as <code>brand.css</code> sits on a light panel.</p></div>
         <div><h3>List</h3><ul><li>one item</li><li>another item</li></ul></div>
+        <div><h3>Pages with pictures</h3><ul class="pages"><li><img src="pictures/poker.webp" alt=""><h3><a href="/poker/">poker</a></h3><p>what it does, in a sentence</p></li></ul></div>
       </div>
       <h3>To use it</h3>
 <pre><code>&lt;link rel="stylesheet" href="../brand.css"&gt;
@@ -219,7 +220,8 @@ document.querySelector('form.row').addEventListener('submit', (event) => event.p
     ['Quote', ['blockquote'], 'someone’s own words'],
     ['Label', '.labels b', 'beside a picture, joined to a part'],
     ['Annotation', '.labels i', 'under a label'],
-    ['Section label', ['section', 'h2'], 'beside or over each section'],
+    ['Section label', ['section', 'h2'], 'beside each section'],
+    ['Section label on a picture page', ['div.spread', 'section', 'h2'], 'over each section, where it leads the words under it'],
     ['Small print', ['figcaption'], 'under a figure, and in the footer'],
     ['Code', ['code'], 'commands, names and values'],
   ];
